@@ -1,0 +1,1883 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local CoreGui = game:GetService("CoreGui")
+local TextChatService = game:GetService("TextChatService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local localPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
+
+local function getUiParent()
+	if typeof(gethui) == "function" then
+		local ok, hui = pcall(gethui)
+		if ok and hui then return hui end
+	end
+	local okCg, cg = pcall(function() return CoreGui end)
+	if okCg and cg then return cg end
+	local okPg, pg = pcall(function()
+		return localPlayer:FindFirstChild("PlayerGui") or localPlayer:WaitForChild("PlayerGui", 10)
+	end)
+	return okPg and pg or nil
+end
+
+local parentGui = getUiParent()
+if not parentGui then return end
+
+for _, name in ipairs({ "DevtaHamzaLoading", "HamzaHubUI", "HamzaHubToggle" }) do
+	local old = parentGui:FindFirstChild(name)
+	if old then pcall(function() old:Destroy() end) end
+end
+local LOAD_TAG = "SYSTEM ONLINE"
+local TOP_TITLE = "D E V T A"
+local SUB_TITLE = "GOD SPAMMER"
+local MAIN_TITLE = "HAMZA"
+local WELCOME_TEXT = "Welcome, " .. tostring(localPlayer and localPlayer.Name or "Player")
+local LOAD_DURATION = 6
+local ENGINE_BADGE = "WORKING ENGINE"
+
+local HUB_TITLE = "HAMZA HUB"
+local CREATOR_ROBLOX = "Hamzasaifi123321"
+local CREATOR_INSTA = "Hamza_bbu_001"
+local OWNER_USERNAME = "Hamzasaifi123321"
+local EXEC_BANNER_MSG = "HAMZA SPAMMER EXECUTED🔥==========<{H8S DETECTED}>==========[PILNE KE LIYE READY HOJAO☠️🥶]"
+
+local AURA_CONFIG = {
+	DefaultBackDist = 5,
+	DefaultHeadY = 4.2,
+	RingCount = 5,
+	RingColor = Color3.fromRGB(255, 235, 255),
+	GroundLightColor = Color3.fromRGB(165, 65, 255),
+	GroundDiscColor = Color3.fromRGB(150, 55, 255),
+}
+
+local BG_DARK = Color3.fromRGB(16, 10, 14)
+local BG_PANEL = Color3.fromRGB(27, 13, 18)
+local BG_INPUT = Color3.fromRGB(13, 13, 17)
+local RED_ACCENT = Color3.fromRGB(215, 38, 56)
+local RED_DARK = Color3.fromRGB(125, 18, 32)
+local RED_GLOW = Color3.fromRGB(255, 55, 75)
+local TEXT_LIGHT = Color3.fromRGB(246, 240, 243)
+local TEXT_MUTED = Color3.fromRGB(172, 152, 160)
+local TAB_BG_DARK = Color3.fromRGB(26, 14, 18)
+local TAB_BG_DARK_ACTIVE = RED_DARK
+local SYMBOL_LIST = { "RANDOM", "•", "#", "&", "$", "★", "✦", "❖", "✧", "◆", "▲", "■", "~", "-", "|", "÷", "×" }
+local OPENING_MODES = { "Auto loop (all)", "sher aaya", "raaj chalega", "samrajya hamara" }
+local ROAST_MODES = { "Mixed", "Taunt", "Funny", "H8s Special" }
+local LAYOUT_MODES = { "Mix", "Classic", "Brackets" }
+
+local H8S_SPECIAL_TEMPLATES = {
+	"{+++++-----+++++-----+++++-----+++++}[¥=¥=¥][¥=¥=¥][¥=¥=¥][¥=¥=¥][¥=¥=¥]Hamza squad (target)-/-/-/-/-/-bhaga kyu? Dar lagra kya (target)? Farar TMR RMD_-+_-+_-+_-+_-+ LOL😂🧐",
+	"@@@@@@@@@@@@@@@@@@@@@(target)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Hamza special on top (target)/-/-/-/-/quit karde (target){==^==}game over - PILGAYA😂",
+	"{+++++H8S+++++KUDAI+++++H8S+++++}[¥=¥=¥][¥=¥=¥][¥=¥=¥][¥=¥=¥]Hamza squad (target)/-/-/-/-/bhaga kyu? Dar lagra kya (target)? Farar TMR RMD_-+_-+_-+_-+LOL😂🧐",
+	"{+++++-----+++++-----+++++-----+++++}[¥=¥=¥][¥=¥=¥][¥=¥=¥][¥=¥=¥][¥=¥=¥]Hamza squad (target)-/-/-/-/-/-bhaga kyu? Dar lagra kya (target)? Farar TMR RMD_-+_-+_-+_-+_-+ poore server mein naam goonj raha hai",
+	"@/@/@/@/@/@/@/@/@/@/@/@/@/@/@/@/@/@/@/Hamza hub (target) - fat gayi kya (target)? Dar kyu gaya bhai - ab samne aao aur asli game dikhao@/@/@/@/@/@/---TMR---",
+	"(++++++++++///-----///++++++++++)Hamza spammer user kar (target)¥==¥==¥==¥noob bol (target)@@~~@@leave kar de[™R-™R-™R] itna jaldi haar Gaya😂",
+	"(/+/+/+/+/+/+/+/+/+/+/+/+/+/+/+/+/+/+/+/+)(DEVTA Hamza aagaye (target)¥=¥^¥=¥ bhaag mat (target)<-----> aaj poora scene set hai",
+	"{=====H8S=====DEVTA=====H8S=====}[¥=¥=¥][¥=¥=¥]Hamza hub (target)-/-/-/-/awaaz kyu band hai (target)? Full control TMR_-+_-+_-+😎🔥",
+	"@@@@@@@@@@@@@@@@@@@@@(target)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@DEVTA HAMZA ON TOP (target)/-/-/-/-/lobby mein ja (target){==^==}scene khatam👑",
+	"(++++++++++***-----***++++++++++)Hamza spammer ka jalwa (target)¥==¥==¥==¥ruk kyu gaya (target)@@~~@@server me baj gaya[™R-™R-™R]⚡",
+}
+
+local LINES_BY_ROAST = {
+	Taunt = {
+		"pause daba ke so ja", "game thoda slow hai", "sab log dekh rahe hain", "wifi band hai kya",
+		"restart maar le bhai", "thoda aur practice kar le", "tutorial dobara dekh le", "practice mode on kar le",
+	},
+	Funny = {
+		"nap time ho gaya", "chai pila de pehle", "popcorn le aao sab", "battery low lag rahi hai",
+		"chai thandi ho gayi", "chill maar bhai", "buffering ho gaya kya", "ping ne dhoka diya",
+		"referee bula lo", "aaj mood off hai kya", "party shuru ho gayi",
+	},
+}
+LINES_BY_ROAST.Mixed = {}
+for _, v in ipairs(LINES_BY_ROAST.Taunt) do table.insert(LINES_BY_ROAST.Mixed, v) end
+for _, v in ipairs(LINES_BY_ROAST.Funny) do table.insert(LINES_BY_ROAST.Mixed, v) end
+local EMOJI_POOL = { "⚡", "🔥", "👑", "✨", "🎯", "💥" }
+local function make(class, props, parent)
+	local ok, inst = pcall(Instance.new, class)
+	if not ok or not inst then return nil end
+	for k, v in pairs(props) do pcall(function() inst[k] = v end) end
+	if parent then pcall(function() inst.Parent = parent end) end
+	return inst
+end
+
+local function stroke(inst, col, th, tr)
+	if inst then
+		make("UIStroke", { Color = col or RED_DARK, Thickness = th or 1.25, Transparency = tr or 0.15 }, inst)
+	end
+end
+
+local function makeCtrl(class, props, parent)
+	props.ZIndex = props.ZIndex or 5
+	local inst = make(class, props, parent)
+	if inst and (class == "Frame" or class == "TextBox" or class == "TextButton" or class == "ScrollingFrame") and props.BorderSizePixel == 0 then
+		if not inst:FindFirstChildOfClass("UIStroke") then
+			stroke(inst, RED_DARK, 1.25, 0.15)
+		end
+	end
+	return inst
+end
+
+local function round(inst, r)
+	if inst then make("UICorner", { CornerRadius = UDim.new(0, r or 8) }, inst) end
+end
+
+local function addTextConstraint(label, minSize, maxSize)
+	if label then make("UITextSizeConstraint", { MinTextSize = minSize, MaxTextSize = maxSize }, label) end
+end
+
+local function trim(s)
+	return typeof(s) == "string" and (string.match(s, "^%s*(.-)%s*$") or "") or ""
+end
+
+local function clampDelay(val)
+	local n = tonumber(val)
+	return not n and 1 or math.clamp(n, 0, 10)
+end
+
+local function clampRange(val, minVal, maxVal, fb)
+	local n = tonumber(val)
+	return not n and fb or math.clamp(math.floor(n + 0.5), minVal, maxVal)
+end
+
+local function waitByDelay(d)
+	task.wait(d <= 0 and 0.05 or d)
+end
+
+local function onTap(btn, fn)
+	if not btn then return end
+	btn.Active = true
+	local busy = false
+	local function trigger()
+		if busy then return end
+		busy = true
+		task.delay(0.12, function() busy = false end)
+		pcall(fn)
+	end
+	btn.MouseButton1Click:Connect(trigger)
+	btn.Activated:Connect(trigger)
+end
+local function sanitizeNoTags(str)
+	if typeof(str) ~= "string" then return "", 0 end
+	local tagCount = 0
+	local cleaned = string.gsub(str, "@[%w_]+", function(m) tagCount += 1 return string.sub(m, 2) end)
+	cleaned = string.gsub(cleaned, "@", function() tagCount += 1 return "" end)
+	cleaned = string.gsub(cleaned, "<(.-)>", function(inner) tagCount += 1 return " " .. trim(inner) .. " " end)
+	cleaned = string.gsub(cleaned, "[<>]", function() tagCount += 1 return " " end)
+	cleaned = string.gsub(cleaned, "([=_%-~|/*.+])%1%1+", function(ch) tagCount += 1 return ch .. ch end)
+	cleaned = trim(string.gsub(cleaned, "%s+", " "))
+	if #cleaned > 225 then cleaned = trim(string.sub(cleaned, 1, 225)) end
+	return cleaned, tagCount
+end
+
+local function dispatchChat(msg)
+	local clean = trim(msg)
+	if clean == "" then return false, "EMPTY" end
+	local foundChannel, sentOk = false, false
+	pcall(function()
+		if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+			local channels = TextChatService:FindFirstChild("TextChannels")
+			if channels then
+				foundChannel = true
+				local general = channels:FindFirstChild("RBXGeneral")
+				if general and typeof(general.SendAsync) == "function" then
+					general:SendAsync(clean)
+					sentOk = true
+					return
+				end
+				for _, ch in ipairs(channels:GetChildren()) do
+					if ch:IsA("TextChannel") and typeof(ch.SendAsync) == "function" then
+						ch:SendAsync(clean)
+						sentOk = true
+						return
+					end
+				end
+			end
+		end
+	end)
+	pcall(function()
+		local chatEvents = ReplicatedStorage:FindFirstChild("DefaultChatSystemChatEvents")
+		local sayReq = chatEvents and chatEvents:FindFirstChild("SayMessageRequest")
+		if sayReq and sayReq:IsA("RemoteEvent") then
+			foundChannel = true
+			sayReq:FireServer(clean, "All")
+			sentOk = true
+		end
+	end)
+	if not foundChannel then return false, "NO CHAT" end
+	return sentOk, sentOk and "OK" or "ERR"
+end
+
+local function sendPublicChat(msg) return dispatchChat(msg) end
+local function sendRawBannerOnce(msg) return dispatchChat(msg) end
+
+local isOwnerUser = localPlayer and (string.lower(tostring(localPlayer.Name or "")) == string.lower(OWNER_USERNAME)) or false
+
+local presenceFolder = ReplicatedStorage:FindFirstChild("HamzaHubScriptUsers") or Instance.new("Folder", ReplicatedStorage)
+presenceFolder.Name = "HamzaHubScriptUsers"
+
+local crownGrantsFolder = ReplicatedStorage:FindFirstChild("HamzaHubCrownGrants") or Instance.new("Folder", ReplicatedStorage)
+crownGrantsFolder.Name = "HamzaHubCrownGrants"
+
+local hubChatSyncFolder = ReplicatedStorage:FindFirstChild("HamzaHubChatSync") or Instance.new("Folder", ReplicatedStorage)
+hubChatSyncFolder.Name = "HamzaHubChatSync"
+
+local auraState = {
+	enabled = true,
+	orbitalSpeed = 5,
+	heartbeat = 5,
+	auraSize = 6,
+	distance = 5,
+	positionMode = "BACKWARD",
+	crownEnabled = isOwnerUser,
+	crownSpeed = 5,
+	crownSize = 6,
+	crownHeight = 5,
+}
+local function findPlayerByNameLoose(queryName)
+	local q = string.lower(trim(queryName or ""))
+	if q == "" then return nil end
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if string.lower(tostring(plr.Name or "")) == q then
+			return plr
+		end
+	end
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if string.find(string.lower(tostring(plr.Name or "")), q, 1, true) then
+			return plr
+		end
+	end
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if string.find(string.lower(tostring(plr.DisplayName or "")), q, 1, true) then
+			return plr
+		end
+	end
+	return nil
+end
+
+local function isScriptUserName(uname)
+	if not uname or uname == "" then return false end
+	if string.lower(uname) == string.lower(OWNER_USERNAME) then return true end
+	for _, child in ipairs(presenceFolder:GetChildren()) do
+		if child:IsA("StringValue") and string.lower(child.Value) == string.lower(uname) then
+			return true
+		end
+	end
+	return false
+end
+
+local function hasGrantedCrown(plr)
+	if not plr then return false end
+	local uname = tostring(plr.Name or "")
+	if string.lower(uname) == string.lower(OWNER_USERNAME) then
+		local ownerFlag = crownGrantsFolder:FindFirstChild("OwnerCrownState")
+		if ownerFlag and ownerFlag:IsA("BoolValue") then
+			return ownerFlag.Value
+		end
+		return true
+	end
+	local val = crownGrantsFolder:FindFirstChild("Crown_" .. tostring(plr.UserId))
+	return (val and val:IsA("BoolValue") and val.Value == true) or (plr:GetAttribute("HamzaCrownGranted") == true)
+end
+
+local function setGrantedCrownForPlayer(targetPlr, granted)
+	if not isOwnerUser then return false, "NOT_OWNER" end
+	if not targetPlr then return false, "PLAYER_NOT_FOUND" end
+	if string.lower(tostring(targetPlr.Name or "")) == string.lower(OWNER_USERNAME) then
+		local ownerFlag = crownGrantsFolder:FindFirstChild("OwnerCrownState") or Instance.new("BoolValue", crownGrantsFolder)
+		ownerFlag.Name = "OwnerCrownState"
+		ownerFlag.Value = granted
+		auraState.crownEnabled = granted
+	else
+		local flag = crownGrantsFolder:FindFirstChild("Crown_" .. tostring(targetPlr.UserId))
+		if not flag then
+			flag = Instance.new("BoolValue")
+			flag.Name = "Crown_" .. tostring(targetPlr.UserId)
+			flag.Parent = crownGrantsFolder
+		end
+		flag.Value = granted
+		pcall(function() targetPlr:SetAttribute("HamzaCrownGranted", granted) end)
+	end
+	return true, granted and "CROWNED" or "UNCROWNED"
+end
+
+local oldAuraFolder = Workspace:FindFirstChild("Hamza3DAuraFolder")
+if oldAuraFolder then pcall(function() oldAuraFolder:Destroy() end) end
+local auraFolder = Instance.new("Folder")
+auraFolder.Name = "Hamza3DAuraFolder"
+auraFolder.Parent = Workspace
+
+local oldCrownFolder = Workspace:FindFirstChild("HamzaRoyalCrownFolder")
+if oldCrownFolder then pcall(function() oldCrownFolder:Destroy() end) end
+local crownFolder = Instance.new("Folder")
+crownFolder.Name = "HamzaRoyalCrownFolder"
+crownFolder.Parent = Workspace
+
+local auraRigsByUserId = {}
+local crownRigsByUserId = {}
+local function makeAuraPart(name, shape, size, color, material, transparency, parent, reflectance)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Shape = shape or Enum.PartType.Ball
+	p.Size = size
+	p.Color = color
+	p.Material = material or Enum.Material.Neon
+	p.Transparency = transparency or 0
+	p.Reflectance = reflectance or 0
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.CastShadow = false
+	p.Parent = parent
+	return p
+end
+
+local function destroyAuraRigForUser(userId)
+	local rig = auraRigsByUserId[userId]
+	if rig then
+		if rig.conn then pcall(function() rig.conn:Disconnect() end) end
+		if rig.model then pcall(function() rig.model:Destroy() end) end
+		auraRigsByUserId[userId] = nil
+	end
+end
+
+local function destroyCrownRigForUser(userId)
+	local rig = crownRigsByUserId[userId]
+	if rig then
+		if rig.conn then pcall(function() rig.conn:Disconnect() end) end
+		if rig.model then pcall(function() rig.model:Destroy() end) end
+		crownRigsByUserId[userId] = nil
+	end
+end
+
+local function destroyAllAuraRigs()
+	for uid in pairs(auraRigsByUserId) do destroyAuraRigForUser(uid) end
+end
+
+local function destroyAllCrownRigs()
+	for uid in pairs(crownRigsByUserId) do destroyCrownRigForUser(uid) end
+end
+
+local function rebuildAuraForPlayer(plr, char)
+	if not plr then return end
+	local uid = plr.UserId
+	destroyAuraRigForUser(uid)
+
+	local isLocal = (plr == localPlayer)
+	if isLocal and not auraState.enabled then return end
+	if not isLocal and not isScriptUserName(plr.Name) then return end
+	if not char then char = plr.Character end
+	if not char then return end
+
+	local hrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 8)
+	if not hrp then return end
+	if isLocal and not auraState.enabled then return end
+
+	local model = Instance.new("Model")
+	model.Name = "Hamza_3D_Pulsar_Aura_" .. tostring(plr.Name)
+	model.Parent = auraFolder
+
+	local blackCore = makeAuraPart("BlackPulseCore", Enum.PartType.Ball, Vector3.new(1, 1, 1), Color3.fromRGB(5, 5, 8), Enum.Material.SmoothPlastic, 0, model, 0.05)
+	local rings = {}
+	for i = 1, AURA_CONFIG.RingCount do
+		local baseRadius = 0.42 + (i - 1) * 0.11
+		local arcs = {}
+		for a = 1, 16 do
+			local angle = (a / 16) * math.pi * 2
+			local seg = makeAuraPart("Seg_" .. a, Enum.PartType.Block, Vector3.new(0.14, 0.14, 0.36), AURA_CONFIG.RingColor, Enum.Material.Neon, 0.06, model)
+			table.insert(arcs, { part = seg, angle = angle, baseRadius = baseRadius })
+		end
+		table.insert(rings, {
+			arcs = arcs,
+			baseRadius = baseRadius,
+			speedX = (i % 2 == 0 and 0.45 or -0.55) + i * 0.06,
+			speedY = (i % 3 == 0 and -0.65 or 0.6) - i * 0.05,
+			tiltZ = math.rad((i - 3) * 24),
+		})
+	end
+
+	local groundDisc = makeAuraPart("GroundPurpleGlow", Enum.PartType.Cylinder, Vector3.new(0.1, 1, 1), AURA_CONFIG.GroundDiscColor, Enum.Material.Neon, 0.62, model)
+	local groundLight = Instance.new("PointLight")
+	groundLight.Color = AURA_CONFIG.GroundLightColor
+	groundLight.Range = 24
+	groundLight.Brightness = 5.5
+	groundLight.Shadows = false
+	groundLight.Parent = groundDisc
+	local conn = RunService.RenderStepped:Connect(function()
+		if isLocal and not auraState.enabled then destroyAuraRigForUser(uid) return end
+		if not isLocal and not isScriptUserName(plr.Name) then destroyAuraRigForUser(uid) return end
+		if not hrp or not hrp.Parent or not char.Parent then return end
+
+		local t = os.clock()
+		local sizeCfg = isLocal and auraState.auraSize or 6
+		local hbCfg = isLocal and auraState.heartbeat or 5
+		local spdCfg = isLocal and auraState.orbitalSpeed or 5
+		local distCfg = isLocal and auraState.distance or 5
+
+		local scaleFactor = math.clamp(sizeCfg * 0.58, 1.0, 9.5)
+		local hbRate = hbCfg * 1.65
+		local orbRate = spdCfg * 0.48
+		local beat1 = math.max(0, math.sin(t * hbRate)) ^ 6
+		local beat2 = math.max(0, math.sin(t * hbRate - 0.85)) ^ 6 * 0.65
+		local pulse = 1 + (beat1 + beat2) * 0.38
+		local distVal = math.clamp(distCfg, 2, 20)
+
+		local isPlrOwner = string.lower(tostring(plr.Name or "")) == string.lower(OWNER_USERNAME)
+		local effectivePosMode = (isLocal and isOwnerUser) and auraState.positionMode or "BACKWARD"
+		local headPart = char:FindFirstChild("Head")
+		local anchorCFrame = (effectivePosMode == "HEAD" and isPlrOwner)
+			and ((headPart and headPart.CFrame or (hrp.CFrame * CFrame.new(0, 2.2, 0))) * CFrame.new(0, 1.1 + (distVal - 2) * 0.42, 0))
+			or (hrp.CFrame * CFrame.new(0, 1.65, 1.4 + (distVal - 2) * 0.45))
+
+		local coreDiam = 0.52 * scaleFactor * pulse
+		blackCore.Size = Vector3.new(coreDiam, coreDiam, coreDiam)
+		blackCore.CFrame = CFrame.new(anchorCFrame.Position)
+
+		for idx, r in ipairs(rings) do
+			local ringRadius = r.baseRadius * scaleFactor * (0.92 + pulse * 0.14 + math.sin(t * 4 + idx) * 0.04)
+			local segArcLen = math.max(0.18, (2 * math.pi * ringRadius / 16) * 0.76)
+			local thick = math.clamp(0.036 * scaleFactor, 0.1, 0.36)
+			local rotCF = anchorCFrame * CFrame.Angles(math.rad(t * 95 * r.speedX * orbRate), math.rad(t * 110 * r.speedY * orbRate), r.tiltZ)
+			for _, segInfo in ipairs(r.arcs) do
+				segInfo.part.Size = Vector3.new(thick, thick, segArcLen)
+				local localPos = Vector3.new(math.cos(segInfo.angle) * ringRadius, math.sin(segInfo.angle) * ringRadius, 0)
+				local worldPos = rotCF:PointToWorldSpace(localPos)
+				local tangentPos = rotCF:PointToWorldSpace(localPos + Vector3.new(-math.sin(segInfo.angle), math.cos(segInfo.angle), 0) * 0.2)
+				segInfo.part.CFrame = CFrame.lookAt(worldPos, tangentPos)
+			end
+		end
+
+		local rayParams = RaycastParams.new()
+		rayParams.FilterDescendantsInstances = { char, model, auraFolder, crownFolder }
+		rayParams.FilterType = Enum.RaycastFilterType.Exclude
+		local rayResult = Workspace:Raycast(anchorCFrame.Position + Vector3.new(0, 1, 0), Vector3.new(0, -35, 0), rayParams)
+		local groundY = rayResult and rayResult.Position.Y or (hrp.Position.Y - 3)
+		local discDiam = math.clamp(1.85 * scaleFactor, 1.5, 16)
+		groundDisc.Size = Vector3.new(0.1, discDiam, discDiam)
+		groundDisc.CFrame = CFrame.new(anchorCFrame.X, groundY + 0.06, anchorCFrame.Z) * CFrame.Angles(0, 0, math.rad(90))
+		groundLight.Range = math.clamp(18 + sizeCfg * 1.5, 16, 42)
+		groundLight.Brightness = 4.4 + pulse * 1.8
+	end)
+
+	auraRigsByUserId[uid] = { model = model, conn = conn }
+end
+local function rebuildCrownForPlayer(plr, char)
+	if not plr then return end
+	local uid = plr.UserId
+	destroyCrownRigForUser(uid)
+
+	local isLocal = (plr == localPlayer)
+	if isLocal and isOwnerUser and not auraState.crownEnabled then return end
+	if not hasGrantedCrown(plr) then return end
+
+	if not char then char = plr.Character end
+	if not char then return end
+
+	local model = Instance.new("Model")
+	model.Name = "Hamza_Royal_Crown_" .. tostring(plr.Name)
+	model.Parent = crownFolder
+
+	local goldDeep = Color3.fromRGB(162, 108, 12)
+	local goldRich = Color3.fromRGB(238, 182, 36)
+	local goldHighlight = Color3.fromRGB(255, 232, 130)
+	local velvetCrimson = Color3.fromRGB(92, 6, 18)
+	local rubyGem = Color3.fromRGB(215, 16, 48)
+	local sapphireGem = Color3.fromRGB(24, 118, 250)
+	local emeraldGem = Color3.fromRGB(28, 198, 112)
+	local pearlWhite = Color3.fromRGB(250, 248, 244)
+
+	local velvetCap = makeAuraPart("CrownVelvetCap", Enum.PartType.Ball, Vector3.new(1, 0.56, 1), velvetCrimson, Enum.Material.Fabric, 0.04, model, 0.0)
+	local topTasselOrb = makeAuraPart("CrownTopTassel", Enum.PartType.Ball, Vector3.new(0.16, 0.16, 0.16), goldHighlight, Enum.Material.Metal, 0, model, 0.58)
+	local capGoldFiligree = makeAuraPart("CrownCapTrim", Enum.PartType.Cylinder, Vector3.new(0.05, 1, 1), goldRich, Enum.Material.Metal, 0.02, model, 0.52)
+
+	local crownArches = {}
+	for archIdx = 1, 4 do
+		local ribParts = {}
+		for segI = 1, 6 do
+			table.insert(ribParts, makeAuraPart("CrownArchRib_" .. archIdx .. "_" .. segI, Enum.PartType.Block, Vector3.new(0.06, 0.06, 0.14), goldRich, Enum.Material.Metal, 0, model, 0.55))
+		end
+		table.insert(crownArches, { angle = ((archIdx - 1) / 4) * math.pi * 2 + math.pi / 4, ribs = ribParts })
+	end
+
+	local baseSegCount, spireCount = 36, 12
+	local baseBandSegs, bandJewels, spires = {}, {}, {}
+
+	for b = 1, baseSegCount do
+		local ang = (b / baseSegCount) * math.pi * 2
+		table.insert(baseBandSegs, {
+			lower = makeAuraPart("CrownLowerRim_" .. b, Enum.PartType.Block, Vector3.new(0.13, 0.045, 0.2), goldHighlight, Enum.Material.Metal, 0, model, 0.58),
+			part = makeAuraPart("CrownBase_" .. b, Enum.PartType.Block, Vector3.new(0.125, 0.17, 0.2), goldRich, Enum.Material.Metal, 0, model, 0.52),
+			upper = makeAuraPart("CrownUpperRim_" .. b, Enum.PartType.Block, Vector3.new(0.13, 0.045, 0.2), goldHighlight, Enum.Material.Metal, 0, model, 0.58),
+			angle = ang,
+		})
+	end
+
+	for j = 1, 18 do
+		local mod3 = j % 3
+		local gemColor = (mod3 == 1) and rubyGem or ((mod3 == 2) and sapphireGem or emeraldGem)
+		table.insert(bandJewels, {
+			part = makeAuraPart("CrownGem_" .. j, Enum.PartType.Ball, Vector3.new(0.11, 0.11, 0.11), gemColor, Enum.Material.Glass, 0.05, model, 0.35),
+			bezel = makeAuraPart("CrownGemBezel_" .. j, Enum.PartType.Cylinder, Vector3.new(0.055, 0.14, 0.14), goldDeep, Enum.Material.Metal, 0, model, 0.5),
+			angle = (j / 18) * math.pi * 2,
+			modType = mod3,
+		})
+	end
+
+	for s = 1, spireCount do
+		local isMajor = (s % 2 == 1)
+		local tipColor = isMajor and rubyGem or sapphireGem
+		table.insert(spires, {
+			collar = makeAuraPart("CrownCollar_" .. s, Enum.PartType.Block, Vector3.new(0.135, 0.06, 0.16), goldHighlight, Enum.Material.Metal, 0, model, 0.55),
+			lower = makeAuraPart("CrownSpikeLow_" .. s, Enum.PartType.Wedge, Vector3.new(0.12, 0.26, 0.16), goldRich, Enum.Material.Metal, 0, model, 0.52),
+			upper = makeAuraPart("CrownSpikeHigh_" .. s, Enum.PartType.Wedge, Vector3.new(0.085, 0.24, 0.12), goldDeep, Enum.Material.Metal, 0, model, 0.48),
+			sidePearlL = makeAuraPart("CrownPearlL_" .. s, Enum.PartType.Ball, Vector3.new(0.06, 0.06, 0.06), pearlWhite, Enum.Material.SmoothPlastic, 0.02, model, 0.2),
+			sidePearlR = makeAuraPart("CrownPearlR_" .. s, Enum.PartType.Ball, Vector3.new(0.06, 0.06, 0.06), pearlWhite, Enum.Material.SmoothPlastic, 0.02, model, 0.2),
+			orb = makeAuraPart("CrownTipOrb_" .. s, Enum.PartType.Ball, Vector3.new(0.13, 0.13, 0.13), tipColor, Enum.Material.Glass, 0.04, model, 0.38),
+			angle = (s / spireCount) * math.pi * 2,
+			isMajor = isMajor,
+		})
+	end
+
+	local crownLight = Instance.new("PointLight")
+	crownLight.Color = Color3.fromRGB(255, 220, 128)
+	crownLight.Range = 14
+	crownLight.Brightness = 2.8
+	crownLight.Shadows = false
+	crownLight.Parent = velvetCap
+	local conn = RunService.RenderStepped:Connect(function()
+		if isLocal and isOwnerUser and not auraState.crownEnabled then destroyCrownRigForUser(uid) return end
+		if not hasGrantedCrown(plr) then destroyCrownRigForUser(uid) return end
+		if not char or not char.Parent then return end
+		local rootAnchor = char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart")
+		if not rootAnchor then return end
+
+		local t = os.clock()
+		local cSzCfg = (isLocal and isOwnerUser) and auraState.crownSize or 6
+		local cHtCfg = (isLocal and isOwnerUser) and auraState.crownHeight or 5
+		local cSpdCfg = (isLocal and isOwnerUser) and auraState.crownSpeed or 5
+
+		local cScale = math.clamp(0.75 + cSzCfg * 0.11, 0.85, 2.5)
+		local cHeightOffset = 0.82 + (cHtCfg - 2) * 0.14
+		local baseCF = (rootAnchor.Name == "Head")
+			and (rootAnchor.CFrame * CFrame.new(0, cHeightOffset + math.sin(t * 2.6) * 0.035, 0))
+			or (rootAnchor.CFrame * CFrame.new(0, 2.45 + cHeightOffset + math.sin(t * 2.6) * 0.035, 0))
+		local crownSpinCF = baseCF * CFrame.Angles(math.rad(4), math.rad(t * 68 * (cSpdCfg * 0.45)), 0)
+		local baseRad = 0.68 * cScale
+		local topRad = 0.78 * cScale
+		local bandH = 0.19 * cScale
+		local segArc = math.max(0.09, (2 * math.pi * baseRad / baseSegCount) * 1.06)
+
+		velvetCap.Size = Vector3.new(baseRad * 1.72, 0.36 * cScale, baseRad * 1.72)
+		velvetCap.CFrame = crownSpinCF * CFrame.new(0, 0.10 * cScale, 0)
+		capGoldFiligree.Size = Vector3.new(0.04 * cScale, baseRad * 1.26, baseRad * 1.26)
+		capGoldFiligree.CFrame = crownSpinCF * CFrame.new(0, 0.23 * cScale, 0) * CFrame.Angles(0, 0, math.rad(90))
+		local tasselSz = 0.16 * cScale
+		topTasselOrb.Size = Vector3.new(tasselSz, tasselSz, tasselSz)
+		topTasselOrb.CFrame = crownSpinCF * CFrame.new(0, (0.35 + math.sin(t * 3.5) * 0.02) * cScale, 0)
+
+		for _, arch in ipairs(crownArches) do
+			local dirVec = Vector3.new(math.cos(arch.angle), 0, math.sin(arch.angle))
+			local prevPos = nil
+			local nRibs = #arch.ribs
+			for rIdx, ribPart in ipairs(arch.ribs) do
+				local frac = rIdx / nRibs
+				local radAtFrac = baseRad * (1 - frac * 0.88)
+				local yAtFrac = (bandH * 0.55 + frac * 0.24) * cScale
+				local ptPos = crownSpinCF:PointToWorldSpace(dirVec * radAtFrac + Vector3.new(0, yAtFrac, 0))
+				if prevPos then
+					local midP = (prevPos + ptPos) * 0.5
+					local segLen = math.max(0.05, (ptPos - prevPos).Magnitude * 1.08)
+					ribPart.Size = Vector3.new(0.055 * cScale, 0.055 * cScale, segLen)
+					ribPart.CFrame = CFrame.lookAt(midP, ptPos)
+				else
+					ribPart.Size = Vector3.new(0.055 * cScale, 0.055 * cScale, 0.08 * cScale)
+					ribPart.CFrame = CFrame.new(ptPos)
+				end
+				prevPos = ptPos
+			end
+		end
+
+		for _, bInfo in ipairs(baseBandSegs) do
+			bInfo.part.Size = Vector3.new(0.12 * cScale, bandH, segArc)
+			bInfo.lower.Size = Vector3.new(0.135 * cScale, 0.045 * cScale, segArc * 1.03)
+			bInfo.upper.Size = Vector3.new(0.135 * cScale, 0.045 * cScale, segArc * 1.03)
+			local lPos = Vector3.new(math.cos(bInfo.angle) * baseRad, 0, math.sin(bInfo.angle) * baseRad)
+			local cfSeg = CFrame.lookAt(crownSpinCF:PointToWorldSpace(lPos), crownSpinCF:PointToWorldSpace(lPos * 1.35))
+			bInfo.part.CFrame = cfSeg
+			bInfo.lower.CFrame = cfSeg * CFrame.new(0, -bandH * 0.54, 0)
+			bInfo.upper.CFrame = cfSeg * CFrame.new(0, bandH * 0.54, 0)
+		end
+
+		for idx, jInfo in ipairs(bandJewels) do
+			local shimmer = 1 + math.sin(t * 4.2 + idx * 0.8) * 0.08
+			local jSz = ((jInfo.modType ~= 0) and 0.112 or 0.098) * cScale * shimmer
+			jInfo.part.Size = Vector3.new(jSz, jSz, jSz)
+			jInfo.bezel.Size = Vector3.new(0.05 * cScale, jSz * 1.25, jSz * 1.25)
+			local outDir = Vector3.new(math.cos(jInfo.angle), 0, math.sin(jInfo.angle))
+			local gemWorldPos = crownSpinCF:PointToWorldSpace(outDir * (baseRad + 0.068 * cScale))
+			local bezelWorldPos = crownSpinCF:PointToWorldSpace(outDir * (baseRad + 0.045 * cScale))
+			jInfo.part.CFrame = CFrame.new(gemWorldPos)
+			jInfo.bezel.CFrame = CFrame.lookAt(bezelWorldPos, bezelWorldPos + crownSpinCF:VectorToWorldSpace(outDir)) * CFrame.Angles(0, math.rad(90), 0)
+		end
+
+		for idx, sInfo in ipairs(spires) do
+			local heightMult = sInfo.isMajor and 1.2 or 0.9
+			local lowH = 0.25 * cScale * heightMult
+			local highH = 0.23 * cScale * heightMult
+			sInfo.collar.Size = Vector3.new(0.135 * cScale, 0.06 * cScale, 0.17 * cScale)
+			sInfo.lower.Size = Vector3.new(0.125 * cScale, lowH, 0.165 * cScale)
+			sInfo.upper.Size = Vector3.new(0.085 * cScale, highH, 0.11 * cScale)
+			local orbShimmer = 1 + math.sin(t * 4.8 + idx) * 0.12
+			local orbSz = (sInfo.isMajor and 0.13 or 0.105) * cScale * orbShimmer
+			sInfo.orb.Size = Vector3.new(orbSz, orbSz, orbSz)
+			local pearlSz = 0.055 * cScale
+			sInfo.sidePearlL.Size = Vector3.new(pearlSz, pearlSz, pearlSz)
+			sInfo.sidePearlR.Size = Vector3.new(pearlSz, pearlSz, pearlSz)
+			local outDir = Vector3.new(math.cos(sInfo.angle), 0, math.sin(sInfo.angle))
+			local tangentDir = Vector3.new(-math.sin(sInfo.angle), 0, math.cos(sInfo.angle))
+			local collarLocal = outDir * ((baseRad + topRad) * 0.48) + Vector3.new(0, bandH * 0.56, 0)
+			sInfo.collar.CFrame = CFrame.lookAt(crownSpinCF:PointToWorldSpace(collarLocal), crownSpinCF:PointToWorldSpace(collarLocal + outDir * 0.3))
+			local lowLocal = outDir * ((baseRad + topRad) * 0.50) + Vector3.new(0, bandH * 0.56 + lowH * 0.46, 0)
+			sInfo.lower.CFrame = CFrame.lookAt(crownSpinCF:PointToWorldSpace(lowLocal), crownSpinCF:PointToWorldSpace(lowLocal + outDir * 0.3)) * CFrame.Angles(math.rad(-13), 0, 0)
+			local highLocal = outDir * (topRad * 0.98) + Vector3.new(0, bandH * 0.56 + lowH + highH * 0.44, 0)
+			sInfo.upper.CFrame = CFrame.lookAt(crownSpinCF:PointToWorldSpace(highLocal), crownSpinCF:PointToWorldSpace(highLocal + outDir * 0.3)) * CFrame.Angles(math.rad(-9), 0, 0)
+			local pearlBaseLocal = outDir * ((baseRad + topRad) * 0.49) + Vector3.new(0, bandH * 0.56 + lowH * 0.32, 0)
+			sInfo.sidePearlL.CFrame = CFrame.new(crownSpinCF:PointToWorldSpace(pearlBaseLocal + tangentDir * (0.095 * cScale)))
+			sInfo.sidePearlR.CFrame = CFrame.new(crownSpinCF:PointToWorldSpace(pearlBaseLocal - tangentDir * (0.095 * cScale)))
+			local orbHover = (0.065 + math.sin(t * 4.0 + idx * 0.7) * 0.02) * cScale
+			local orbLocal = outDir * (topRad + 0.025 * cScale) + Vector3.new(0, bandH * 0.56 + lowH + highH + orbHover, 0)
+			sInfo.orb.CFrame = CFrame.new(crownSpinCF:PointToWorldSpace(orbLocal))
+		end
+	end)
+
+	crownRigsByUserId[uid] = { model = model, conn = conn }
+end
+local antiLagEnabled = false
+
+local function refreshAllPlayersVisuals()
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if not antiLagEnabled then
+			task.spawn(rebuildAuraForPlayer, plr, plr.Character)
+		else
+			destroyAuraRigForUser(plr.UserId)
+		end
+		task.spawn(rebuildCrownForPlayer, plr, plr.Character)
+	end
+end
+
+local function hookPlayerVisuals(plr)
+	if not plr then return end
+	if plr.Character and not antiLagEnabled then
+		task.spawn(rebuildAuraForPlayer, plr, plr.Character)
+	end
+	if plr.Character then
+		task.spawn(rebuildCrownForPlayer, plr, plr.Character)
+	end
+	plr.CharacterAdded:Connect(function(newChar)
+		if not antiLagEnabled then
+			task.spawn(rebuildAuraForPlayer, plr, newChar)
+		end
+		task.spawn(rebuildCrownForPlayer, plr, newChar)
+	end)
+	plr.CharacterRemoving:Connect(function()
+		destroyAuraRigForUser(plr.UserId)
+		destroyCrownRigForUser(plr.UserId)
+	end)
+end
+
+for _, plr in ipairs(Players:GetPlayers()) do hookPlayerVisuals(plr) end
+Players.PlayerAdded:Connect(function(plr)
+	hookPlayerVisuals(plr)
+	refreshAllPlayersVisuals()
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	if plr then
+		destroyAuraRigForUser(plr.UserId)
+		destroyCrownRigForUser(plr.UserId)
+	end
+end)
+
+crownGrantsFolder.ChildAdded:Connect(function() refreshAllPlayersVisuals() end)
+crownGrantsFolder.ChildRemoved:Connect(function() refreshAllPlayersVisuals() end)
+crownGrantsFolder.DescendantAdded:Connect(function(d)
+	if d:IsA("BoolValue") then
+		d.Changed:Connect(function() refreshAllPlayersVisuals() end)
+	end
+end)
+for _, d in ipairs(crownGrantsFolder:GetDescendants()) do
+	if d:IsA("BoolValue") then
+		d.Changed:Connect(function() refreshAllPlayersVisuals() end)
+	end
+end
+
+local function setAuraEnabled(enabled)
+	auraState.enabled = enabled
+	if localPlayer then
+		if enabled and not antiLagEnabled then
+			task.spawn(rebuildAuraForPlayer, localPlayer, localPlayer.Character)
+		else
+			destroyAuraRigForUser(localPlayer.UserId)
+		end
+		if auraState.crownEnabled then
+			task.spawn(rebuildCrownForPlayer, localPlayer, localPlayer.Character)
+		end
+	end
+end
+
+local function setCrownEnabled(enabled)
+	if not isOwnerUser then return end
+	auraState.crownEnabled = enabled
+	setGrantedCrownForPlayer(localPlayer, enabled)
+	refreshAllPlayersVisuals()
+end
+local loadGui = make("ScreenGui", { Name = "DevtaHamzaLoading", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 1000002 }, parentGui)
+local loadRoot = make("CanvasGroup", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(10, 4, 6), BorderSizePixel = 0, GroupTransparency = 0 }, loadGui)
+make("UIGradient", {
+	Rotation = 25,
+	Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(8, 3, 5)),
+		ColorSequenceKeypoint.new(0.55, Color3.fromRGB(36, 7, 12)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(95, 12, 22)),
+	}),
+}, loadRoot)
+
+local bigRedCirclesHolder = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 1 }, loadRoot)
+local bigRedCircles = {}
+for cIdx = 1, 7 do
+	local diam = math.random(95, 175)
+	local baseX = math.random(5, 90) / 100
+	local baseY = math.random(5, 85) / 100
+	local circleFrame = make("Frame", { Size = UDim2.fromOffset(diam, diam), Position = UDim2.fromScale(baseX, baseY), BackgroundColor3 = (cIdx % 2 == 0) and Color3.fromRGB(225, 42, 62) or RED_ACCENT, BackgroundTransparency = math.random(86, 93) / 100, BorderSizePixel = 0, ZIndex = 1 }, bigRedCirclesHolder)
+	round(circleFrame, 999)
+	table.insert(bigRedCircles, { frame = circleFrame, baseX = baseX, baseY = baseY, ampX = math.random(3, 8) / 100, ampY = math.random(3, 8) / 100, speedX = math.random(3, 8) / 10, speedY = math.random(3, 8) / 10, phase = math.random() * math.pi * 2 })
+end
+
+local loadParticles = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 2 }, loadRoot)
+local loadingActive = true
+task.spawn(function()
+	while loadingActive and loadGui and loadGui.Parent do
+		local sz = math.random(3, 8)
+		local startX = math.random()
+		local p = make("Frame", { Size = UDim2.fromOffset(sz, sz), Position = UDim2.fromScale(startX, 1.04), BackgroundColor3 = (math.random() > 0.35) and RED_GLOW or RED_ACCENT, BackgroundTransparency = math.random(30, 60) / 100, BorderSizePixel = 0, ZIndex = 2 }, loadParticles)
+		round(p, 999)
+		local tw = TweenService:Create(p, TweenInfo.new(math.random(35, 75) / 10, Enum.EasingStyle.Linear), { Position = UDim2.fromScale(math.clamp(startX + (math.random() - 0.5) * 0.16, 0, 1), -0.08), BackgroundTransparency = 1 })
+		tw:Play()
+		tw.Completed:Once(function() if p then pcall(function() p:Destroy() end) end end)
+		task.wait(0.12)
+	end
+end)
+
+local leftCol = make("Frame", { Size = UDim2.fromScale(0.58, 0.84), Position = UDim2.fromScale(0.04, 0.08), BackgroundTransparency = 1, ZIndex = 3 }, loadRoot)
+local function makeLoadLbl(size, pos, text, font, color, minS, maxS)
+	local l = make("TextLabel", { Size = size, Position = pos, BackgroundTransparency = 1, Text = text, TextXAlignment = Enum.TextXAlignment.Left, Font = font, TextScaled = true, TextColor3 = color, ZIndex = 4 }, leftCol)
+	addTextConstraint(l, minS, maxS)
+	return l
+end
+makeLoadLbl(UDim2.fromScale(0.85, 0.055), UDim2.fromScale(0, 0.01), LOAD_TAG, Enum.Font.GothamBold, RED_GLOW, 10, 16)
+makeLoadLbl(UDim2.fromScale(0.9, 0.095), UDim2.fromScale(0, 0.075), TOP_TITLE, Enum.Font.GothamBlack, RED_ACCENT, 14, 28)
+makeLoadLbl(UDim2.fromScale(0.9, 0.085), UDim2.fromScale(0, 0.175), SUB_TITLE, Enum.Font.GothamBlack, RED_GLOW, 13, 25)
+local bigHamza = makeLoadLbl(UDim2.fromScale(1, 0.22), UDim2.fromScale(0, 0.27), MAIN_TITLE, Enum.Font.GothamBlack, TEXT_LIGHT, 26, 72)
+local hamzaStroke = make("UIStroke", { Color = RED_GLOW, Thickness = 2, Transparency = 0.25 }, bigHamza)
+if hamzaStroke then
+	TweenService:Create(hamzaStroke, TweenInfo.new(1.15, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Thickness = 5, Transparency = 0.7 }):Play()
+end
+makeLoadLbl(UDim2.fromScale(0.96, 0.06), UDim2.fromScale(0, 0.53), WELCOME_TEXT, Enum.Font.GothamMedium, TEXT_MUTED, 11, 20)
+
+local pctLbl = make("TextLabel", { Size = UDim2.fromScale(0.96, 0.055), Position = UDim2.fromScale(0, 0.605), BackgroundTransparency = 1, Text = ">>>>>>>>>>0<<<<<<<<<<", Font = Enum.Font.GothamBlack, TextScaled = true, TextColor3 = RED_GLOW, ZIndex = 4 }, leftCol)
+addTextConstraint(pctLbl, 11, 18)
+
+local loadBarBg = make("Frame", { Size = UDim2.fromScale(0.96, 0.024), Position = UDim2.fromScale(0, 0.68), BackgroundColor3 = Color3.fromRGB(45, 10, 16), BorderSizePixel = 0, ZIndex = 4 }, leftCol)
+round(loadBarBg, 999)
+local loadFill = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = RED_GLOW, BorderSizePixel = 0, ZIndex = 5 }, loadBarBg)
+round(loadFill, 999)
+make("UIGradient", { Color = ColorSequence.new(RED_DARK, RED_GLOW) }, loadFill)
+
+local eqHolder = make("Frame", { Size = UDim2.fromScale(0.96, 0.14), Position = UDim2.fromScale(0, 0.74), BackgroundTransparency = 1, ZIndex = 4 }, leftCol)
+local loadEqBars = {}
+for i = 1, 28 do
+	local xScale = (i - 1) / 28
+	local wScale = (1 / 28) * 0.64
+	local bar = make("Frame", { Size = UDim2.new(wScale, 0, 0.3, 0), Position = UDim2.new(xScale, 0, 0.7, 0), BackgroundColor3 = (i % 2 == 0) and RED_GLOW or RED_ACCENT, BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 4 }, eqHolder)
+	round(bar, 999)
+	table.insert(loadEqBars, { bar = bar, xScale = xScale, wScale = wScale, freq = 3.2 + (i % 5) * 0.65, phase = i * 0.45 })
+end
+local engineSquare = make("Frame", { Size = UDim2.fromScale(0.32, 0.56), Position = UDim2.fromScale(0.64, 0.22), BackgroundColor3 = Color3.fromRGB(10, 4, 7), BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 3 }, loadRoot)
+round(engineSquare, 14)
+stroke(engineSquare, RED_GLOW, 2.2, 0.15)
+
+local intakePlenum = make("Frame", { Size = UDim2.fromScale(0.60, 0.065), Position = UDim2.fromScale(0.20, 0.075), BackgroundColor3 = Color3.fromRGB(48, 52, 64), BorderSizePixel = 0, ZIndex = 5 }, engineSquare)
+round(intakePlenum, 4)
+stroke(intakePlenum, Color3.fromRGB(115, 120, 138), 1.1, 0.2)
+
+local engineRig = make("Frame", { Size = UDim2.fromScale(1, 0.74), Position = UDim2.fromScale(0, 0.02), BackgroundTransparency = 1, ZIndex = 4 }, engineSquare)
+local valveCover = make("Frame", { Size = UDim2.fromScale(0.72, 0.085), Position = UDim2.fromScale(0.14, 0.145), BackgroundColor3 = RED_DARK, BorderSizePixel = 0, ZIndex = 6 }, engineRig)
+round(valveCover, 5)
+stroke(valveCover, RED_GLOW, 1.1, 0.25)
+local camGear = make("Frame", { Size = UDim2.fromScale(0.11, 0.07), Position = UDim2.fromScale(0.74, 0.152), BackgroundColor3 = Color3.fromRGB(190, 196, 212), BorderSizePixel = 0, ZIndex = 7 }, engineRig)
+round(camGear, 999)
+
+local leftTipGlow = make("Frame", { Size = UDim2.fromScale(0.13, 0.14), Position = UDim2.fromScale(0.03, 0.54), BackgroundColor3 = Color3.fromRGB(255, 88, 45), BorderSizePixel = 0, ZIndex = 5 }, engineRig)
+round(leftTipGlow, 6)
+make("Frame", { Size = UDim2.fromScale(0.12, 0.05), Position = UDim2.fromScale(0.04, 0.34), BackgroundColor3 = Color3.fromRGB(92, 96, 110), BorderSizePixel = 0, ZIndex = 5 }, engineRig)
+make("Frame", { Size = UDim2.fromScale(0.05, 0.22), Position = UDim2.fromScale(0.05, 0.34), BackgroundColor3 = Color3.fromRGB(120, 70, 55), BorderSizePixel = 0, ZIndex = 5 }, engineRig)
+
+local rightTipGlow = make("Frame", { Size = UDim2.fromScale(0.13, 0.14), Position = UDim2.fromScale(0.84, 0.54), BackgroundColor3 = Color3.fromRGB(255, 88, 45), BorderSizePixel = 0, ZIndex = 5 }, engineRig)
+round(rightTipGlow, 6)
+make("Frame", { Size = UDim2.fromScale(0.12, 0.05), Position = UDim2.fromScale(0.84, 0.34), BackgroundColor3 = Color3.fromRGB(92, 96, 110), BorderSizePixel = 0, ZIndex = 5 }, engineRig)
+make("Frame", { Size = UDim2.fromScale(0.05, 0.22), Position = UDim2.fromScale(0.90, 0.34), BackgroundColor3 = Color3.fromRGB(120, 70, 55), BorderSizePixel = 0, ZIndex = 5 }, engineRig)
+
+local engineBlock = make("Frame", { Size = UDim2.fromScale(0.68, 0.61), Position = UDim2.fromScale(0.16, 0.24), BackgroundColor3 = Color3.fromRGB(24, 26, 32), BorderSizePixel = 0, ZIndex = 5 }, engineRig)
+round(engineBlock, 7)
+stroke(engineBlock, Color3.fromRGB(95, 100, 118), 1.4, 0.2)
+
+local crankRail = make("Frame", { Size = UDim2.fromScale(0.90, 0.085), Position = UDim2.fromScale(0.05, 0.855), BackgroundColor3 = Color3.fromRGB(78, 82, 96), BorderSizePixel = 0, ZIndex = 6 }, engineBlock)
+round(crankRail, 4)
+
+local pistons, gears = {}, {}
+for pIdx, xPos in ipairs({ 0.075, 0.38, 0.685 }) do
+	local cyl = make("Frame", { Size = UDim2.fromScale(0.24, 0.56), Position = UDim2.fromScale(xPos, 0.11), BackgroundColor3 = Color3.fromRGB(9, 10, 13), BorderSizePixel = 0, ZIndex = 6 }, engineBlock)
+	round(cyl, 4)
+	stroke(cyl, Color3.fromRGB(58, 62, 76), 1.0, 0.35)
+	make("Frame", { Size = UDim2.fromScale(0.05, 0.09), Position = UDim2.fromScale(xPos + 0.095, 0.055), BackgroundColor3 = Color3.fromRGB(82, 86, 102), BorderSizePixel = 0, ZIndex = 5 }, engineRig)
+	make("Frame", { Size = UDim2.fromScale(0.14, 0.08), Position = UDim2.fromScale(0.43, 0.01), BackgroundColor3 = Color3.fromRGB(220, 224, 236), BorderSizePixel = 0, ZIndex = 8 }, cyl)
+	for fin = 1, 3 do
+		make("Frame", { Size = UDim2.fromScale(1, 0.045), Position = UDim2.fromScale(0, 0.20 + (fin - 1) * 0.23), BackgroundColor3 = Color3.fromRGB(52, 56, 68), BorderSizePixel = 0, ZIndex = 6 }, cyl)
+	end
+	local sparkGlow = make("Frame", { Size = UDim2.fromScale(0.64, 0.15), Position = UDim2.fromScale(0.18, 0.03), BackgroundColor3 = Color3.fromRGB(255, 125, 35), BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 7 }, cyl)
+	round(sparkGlow, 4)
+	local rod = make("Frame", { Size = UDim2.fromScale(0.16, 0.34), Position = UDim2.fromScale(0.42, 0.35), BackgroundColor3 = Color3.fromRGB(172, 178, 194), BorderSizePixel = 0, ZIndex = 7 }, cyl)
+	round(rod, 3)
+	local bigEnd = make("Frame", { Size = UDim2.fromScale(0.52, 0.13), Position = UDim2.fromScale(0.24, 0.85), BackgroundColor3 = Color3.fromRGB(145, 150, 166), BorderSizePixel = 0, ZIndex = 7 }, cyl)
+	round(bigEnd, 4)
+	local head = make("Frame", { Size = UDim2.fromScale(0.90, 0.24), Position = UDim2.fromScale(0.05, 0.14), BackgroundColor3 = Color3.fromRGB(224, 228, 240), BorderSizePixel = 0, ZIndex = 8 }, cyl)
+	round(head, 4)
+	make("Frame", { Size = UDim2.fromScale(1, 0.10), Position = UDim2.fromScale(0, 0.24), BackgroundColor3 = Color3.fromRGB(85, 90, 105), BorderSizePixel = 0, ZIndex = 9 }, head)
+	make("Frame", { Size = UDim2.fromScale(1, 0.10), Position = UDim2.fromScale(0, 0.44), BackgroundColor3 = Color3.fromRGB(85, 90, 105), BorderSizePixel = 0, ZIndex = 9 }, head)
+	table.insert(pistons, { head = head, rod = rod, bigEnd = bigEnd, spark = sparkGlow, phase = (pIdx - 1) * ((math.pi * 2) / 3) })
+end
+
+for _, gSpec in ipairs({ { x = 0.015, dir = 1 }, { x = 0.825, dir = -1 } }) do
+	local gFrame = make("Frame", { Size = UDim2.fromScale(0.16, 0.26), Position = UDim2.fromScale(gSpec.x, 0.555), BackgroundColor3 = RED_ACCENT, BorderSizePixel = 0, ZIndex = 8 }, engineRig)
+	round(gFrame, 999)
+	stroke(gFrame, Color3.fromRGB(255, 175, 180), 1.5, 0.1)
+	make("Frame", { Size = UDim2.fromScale(0.84, 0.18), Position = UDim2.fromScale(0.08, 0.41), BackgroundColor3 = Color3.fromRGB(235, 238, 246), BorderSizePixel = 0, ZIndex = 9 }, gFrame)
+	make("Frame", { Size = UDim2.fromScale(0.18, 0.84), Position = UDim2.fromScale(0.41, 0.08), BackgroundColor3 = Color3.fromRGB(235, 238, 246), BorderSizePixel = 0, ZIndex = 9 }, gFrame)
+	local hub = make("Frame", { Size = UDim2.fromScale(0.36, 0.36), Position = UDim2.fromScale(0.32, 0.32), BackgroundColor3 = Color3.fromRGB(22, 10, 14), BorderSizePixel = 0, ZIndex = 10 }, gFrame)
+	round(hub, 999)
+	table.insert(gears, { frame = gFrame, dir = gSpec.dir })
+end
+
+local rpmBarBg = make("Frame", { Size = UDim2.new(1, -16, 0.032, 0), Position = UDim2.new(0, 8, 0.765, 0), BackgroundColor3 = Color3.fromRGB(38, 10, 15), BorderSizePixel = 0, ZIndex = 9 }, engineSquare)
+round(rpmBarBg, 999)
+local rpmBarFill = make("Frame", { Size = UDim2.fromScale(0.15, 1), BackgroundColor3 = RED_GLOW, BorderSizePixel = 0, ZIndex = 10 }, rpmBarBg)
+round(rpmBarFill, 999)
+
+local engineBadgeLbl = make("TextLabel", { Size = UDim2.new(1, -12, 0.15, 0), Position = UDim2.new(0, 6, 0.815, 0), BackgroundColor3 = Color3.fromRGB(12, 4, 7), BackgroundTransparency = 0.2, Text = ENGINE_BADGE, Font = Enum.Font.GothamBlack, TextScaled = true, TextColor3 = RED_GLOW, BorderSizePixel = 0, ZIndex = 10 }, engineSquare)
+round(engineBadgeLbl, 6)
+stroke(engineBadgeLbl, RED_DARK, 1.2, 0.15)
+addTextConstraint(engineBadgeLbl, 9, 15)
+
+local loadTween = TweenService:Create(loadFill, TweenInfo.new(LOAD_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { Size = UDim2.fromScale(1, 1) })
+loadTween:Play()
+
+local loadConn = RunService.RenderStepped:Connect(function()
+	if not loadGui or not loadGui.Parent then return end
+	local t = os.clock()
+	for _, cInfo in ipairs(bigRedCircles) do
+		cInfo.frame.Position = UDim2.fromScale(math.clamp(cInfo.baseX + math.sin(t * cInfo.speedX + cInfo.phase) * cInfo.ampX, -0.08, 0.92), math.clamp(cInfo.baseY + math.cos(t * cInfo.speedY + cInfo.phase) * cInfo.ampY, -0.08, 0.92))
+	end
+	local progress = math.clamp(loadFill.Size.X.Scale, 0, 1)
+	pctLbl.Text = string.rep(">", 10) .. tostring(math.floor(progress * 100)) .. string.rep("<", 10)
+	for _, m in ipairs(loadEqBars) do
+		local hScale = math.clamp(0.18 + ((math.sin(t * m.freq + m.phase) + 1) * 0.5) * 0.82, 0.15, 1)
+		m.bar.Size = UDim2.new(m.wScale, 0, hScale, 0)
+		m.bar.Position = UDim2.new(m.xScale, 0, 1 - hScale, 0)
+	end
+	rpmBarFill.Size = UDim2.fromScale(math.clamp(0.18 + progress * 0.72 + math.sin(t * 22) * 0.08, 0.1, 1), 1)
+	engineRig.Position = UDim2.new(0, math.sin(t * 52) * 1.4, 0.02, math.cos(t * 60) * 1.4)
+	for _, p in ipairs(pistons) do
+		local s = (math.sin(t * (14 + progress * 12) + p.phase) + 1) * 0.5
+		local topPos = 0.09 + s * 0.26
+		p.head.Position = UDim2.fromScale(0.05, topPos)
+		p.rod.Position = UDim2.fromScale(0.41, topPos + 0.21)
+		p.bigEnd.Position = UDim2.fromScale(0.26, math.clamp(topPos + 0.50, 0.55, 0.86))
+		p.spark.BackgroundTransparency = 0.15 + (1 - s) * 0.65
+	end
+	for _, g in ipairs(gears) do g.frame.Rotation = (t * (240 + progress * 260) * g.dir) % 360 end
+	if camGear and camGear.Parent then camGear.Rotation = (t * (160 + progress * 180)) % 360 end
+	local heatAlpha = math.clamp(0.45 - progress * 0.35 + math.sin(t * 18) * 0.12, 0.08, 0.65)
+	if leftTipGlow and leftTipGlow.Parent then leftTipGlow.BackgroundTransparency = heatAlpha end
+	if rightTipGlow and rightTipGlow.Parent then rightTipGlow.BackgroundTransparency = heatAlpha end
+end)
+
+loadTween.Completed:Wait()
+if loadConn then loadConn:Disconnect() end
+pctLbl.Text = string.rep(">", 10) .. "100" .. string.rep("<", 10)
+task.wait(0.25)
+loadingActive = false
+
+for _, ch in ipairs(loadRoot:GetChildren()) do
+	if ch ~= bigRedCirclesHolder and ch ~= loadParticles then pcall(function() ch.Visible = false end) end
+end
+
+local SELECTED_HUB_MODE = "SPAMMER_AND_CHAT"
+local modeContinueEvent = Instance.new("BindableEvent")
+local pickerCard = make("Frame", { Size = UDim2.fromScale(0.64, 0.56), Position = UDim2.fromScale(0.18, 0.22), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0, ZIndex = 20 }, loadRoot)
+round(pickerCard, 14)
+stroke(pickerCard, RED_GLOW, 2, 0.15)
+addTextConstraint(make("TextLabel", { Size = UDim2.new(1, -24, 0, 28), Position = UDim2.fromOffset(12, 12), BackgroundTransparency = 1, Text = "SELECT MODE", Font = Enum.Font.GothamBlack, TextScaled = true, TextColor3 = TEXT_LIGHT, ZIndex = 21 }, pickerCard), 14, 24)
+local opt1Btn = make("TextButton", { Size = UDim2.new(1, -28, 0, 44), Position = UDim2.fromOffset(14, 62), BackgroundColor3 = BG_INPUT, Text = "1. ONLY SPAMMER", Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0, ZIndex = 21 }, pickerCard)
+round(opt1Btn, 9)
+stroke(opt1Btn, RED_DARK, 1.3, 0.15)
+local opt2Btn = make("TextButton", { Size = UDim2.new(1, -28, 0, 44), Position = UDim2.fromOffset(14, 114), BackgroundColor3 = RED_DARK, Text = "2. SPAMMER AND CHAT", Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0, ZIndex = 21 }, pickerCard)
+round(opt2Btn, 9)
+stroke(opt2Btn, RED_DARK, 1.3, 0.15)
+local continueBtn = make("TextButton", { Size = UDim2.new(1, -28, 0, 42), Position = UDim2.new(0, 14, 1, -56), BackgroundColor3 = RED_ACCENT, Text = "CONTINUE", Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ZIndex = 21 }, pickerCard)
+round(continueBtn, 9)
+stroke(continueBtn, RED_GLOW, 1.4, 0.15)
+onTap(opt1Btn, function() SELECTED_HUB_MODE = "ONLY_SPAMMER" opt1Btn.BackgroundColor3 = RED_DARK opt2Btn.BackgroundColor3 = BG_INPUT end)
+onTap(opt2Btn, function() SELECTED_HUB_MODE = "SPAMMER_AND_CHAT" opt2Btn.BackgroundColor3 = RED_DARK opt1Btn.BackgroundColor3 = BG_INPUT end)
+onTap(continueBtn, function()
+	if not SELECTED_HUB_MODE then SELECTED_HUB_MODE = "SPAMMER_AND_CHAT" end
+	modeContinueEvent:Fire()
+end)
+modeContinueEvent.Event:Wait()
+modeContinueEvent:Destroy()
+local outTween = TweenService:Create(loadRoot, TweenInfo.new(0.5), { GroupTransparency = 1 })
+outTween:Play()
+outTween.Completed:Wait()
+if loadGui then pcall(function() loadGui:Destroy() end) end
+local state = { running = false, runId = 0, sentCount = 0, lastErr = "", emojisOn = true, symbolIdx = 2, openingIdx = 1, roastIdx = 1, layoutIdx = 1, loopStep = 0, rawH8sBypass = true }
+local tagAlertLbl, previewLbl
+local function reportTagStatus(rawText, tagCount, isRawBypass)
+	if not tagAlertLbl or not tagAlertLbl.Parent then return end
+	if isRawBypass then
+		tagAlertLbl.Text = "H8S Special Raw Mode: Symbols/Tags preserved"
+		tagAlertLbl.TextColor3 = Color3.fromRGB(255, 195, 70)
+	elseif tagCount > 0 then
+		tagAlertLbl.Text = "Tag/Filter Cleaned (" .. tostring(tagCount) .. "): " .. trim(rawText)
+		tagAlertLbl.TextColor3 = Color3.fromRGB(255, 195, 70)
+	else
+		tagAlertLbl.Text = "Tag Monitor: Clean (0 tags, anti-hashtag active)"
+		tagAlertLbl.TextColor3 = Color3.fromRGB(255, 130, 145)
+	end
+end
+
+local function pickSymbol()
+	local chosen = SYMBOL_LIST[state.symbolIdx] or "•"
+	return chosen == "RANDOM" and SYMBOL_LIST[math.random(2, #SYMBOL_LIST)] or chosen
+end
+local function pickOpening()
+	local mode = OPENING_MODES[state.openingIdx] or "Auto loop (all)"
+	if mode == "Auto loop (all)" then
+		local pool = { "sher aaya", "raaj chalega", "samrajya hamara" }
+		return pool[((state.loopStep - 1) % #pool) + 1]
+	end
+	return mode
+end
+local function formatTargetChunk(phrase, targetName, layoutMode, step)
+	if layoutMode == "Classic" then return phrase .. " " .. targetName
+	elseif layoutMode == "Brackets" then return phrase .. " [" .. targetName .. "]"
+	else return phrase .. ((step % 2) == 1 and (" (" .. targetName .. ")") or (" [" .. targetName .. "]")) end
+end
+local function applyTargetTokens(tpl, targetName)
+	local out = string.gsub(tpl, "<%(target%)>", "(" .. targetName .. ")")
+	out = string.gsub(out, "<%(Target%)>", "(" .. targetName .. ")")
+	out = string.gsub(out, "%(target%)", "(" .. targetName .. ")")
+	return string.gsub(out, "%(Target%)", "(" .. targetName .. ")")
+end
+
+local function buildSpamLine(targetName, forceStep)
+	local cleanTarget = trim(targetName)
+	if cleanTarget == "" then cleanTarget = "target" end
+	local step = forceStep or (state.loopStep + 1)
+	state.loopStep = step
+	local roastKey = ROAST_MODES[state.roastIdx] or "Mixed"
+	if roastKey == "H8s Special" then
+		local rawLine = applyTargetTokens(H8S_SPECIAL_TEMPLATES[((step - 1) % #H8S_SPECIAL_TEMPLATES) + 1], cleanTarget)
+		if state.emojisOn then rawLine = rawLine .. " " .. EMOJI_POOL[((step - 1) % #EMOJI_POOL) + 1] end
+		reportTagStatus(rawLine, 0, true)
+		return trim(rawLine)
+	end
+	local sanitizedTarget, targetTags = sanitizeNoTags(cleanTarget)
+	if sanitizedTarget == "" then sanitizedTarget = "target" end
+	local pool = LINES_BY_ROAST[roastKey] or LINES_BY_ROAST.Mixed
+	local layoutMode = LAYOUT_MODES[state.layoutIdx] or "Mix"
+	local chunks = {}
+	for i = 1, math.min(3, #pool) do
+		table.insert(chunks, formatTargetChunk(pool[((step + i - 2) % #pool) + 1], sanitizedTarget, layoutMode, step + i))
+	end
+	local rawLine = pickOpening() .. " - " .. table.concat(chunks, " " .. pickSymbol() .. " ")
+	if state.emojisOn then rawLine = rawLine .. " " .. EMOJI_POOL[((step - 1) % #EMOJI_POOL) + 1] end
+	local finalLine, foundTags = sanitizeNoTags(rawLine)
+	reportTagStatus(finalLine, targetTags + foundTags, false)
+	return finalLine
+end
+
+local screenGui = make("ScreenGui", { Name = "HamzaHubUI", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 999999 }, parentGui)
+local toggleGui = make("ScreenGui", { Name = "HamzaHubToggle", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 1000000 }, parentGui)
+local openUiBtn = make("TextButton", { Size = UDim2.fromOffset(102, 36), Position = UDim2.new(0.02, 0, 0.86, -18), BackgroundColor3 = BG_DARK, Text = "CLOSE UI", Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0, Active = true, Draggable = true, ZIndex = 10 }, toggleGui)
+round(openUiBtn, 8)
+stroke(openUiBtn, RED_DARK, 1.5, 0.1)
+
+local mainFrame = make("Frame", { Size = UDim2.fromScale(0.68, 0.78), Position = UDim2.fromScale(0.18, 0.11), BackgroundColor3 = BG_DARK, BorderSizePixel = 0, Active = true, ClipsDescendants = true, ZIndex = 1 }, screenGui)
+round(mainFrame, 12)
+stroke(mainFrame, RED_DARK, 1.5, 0.15)
+make("UISizeConstraint", { MinSize = Vector2.new(440, 300), MaxSize = Vector2.new(820, 560) }, mainFrame)
+
+local circleBg = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 0 }, mainFrame)
+local circleItems = {}
+for i = 1, 7 do
+	local diam = math.random(46, 96)
+	local c = make("Frame", { Size = UDim2.fromOffset(diam, diam), Position = UDim2.fromScale(math.random(), math.random()), BackgroundColor3 = (i % 2 == 0) and Color3.fromRGB(255, 70, 90) or RED_ACCENT, BackgroundTransparency = math.random(85, 92) / 100, BorderSizePixel = 0, ZIndex = 0 }, circleBg)
+	round(c, 999)
+	table.insert(circleItems, { frame = c, baseX = c.Position.X.Scale, baseY = c.Position.Y.Scale, ampX = math.random(4, 10) / 100, ampY = math.random(4, 10) / 100, speedX = math.random(5, 13) / 10, speedY = math.random(4, 12) / 10, phase = math.random() * math.pi * 2 })
+end
+local barHolder = make("Frame", { Size = UDim2.new(1, -16, 0, 22), Position = UDim2.new(0, 8, 1, -24), BackgroundTransparency = 1, ZIndex = 1 }, mainFrame)
+local musicBars = {}
+for i = 1, 28 do
+	local xScale = (i - 1) / 28
+	local wScale = (1 / 28) * 0.65
+	local b = make("Frame", { Size = UDim2.new(wScale, 0, 0.25, 0), Position = UDim2.new(xScale, 0, 0.75, 0), BackgroundColor3 = RED_ACCENT, BackgroundTransparency = 0.55, BorderSizePixel = 0, ZIndex = 1 }, barHolder)
+	round(b, 4)
+	table.insert(musicBars, { bar = b, xScale = xScale, wScale = wScale, freq = 2.6 + (i % 5) * 0.55, phase = i * 0.42 })
+end
+RunService.RenderStepped:Connect(function()
+	if not screenGui or not screenGui.Parent then return end
+	local t = os.clock()
+	for _, item in ipairs(circleItems) do item.frame.Position = UDim2.fromScale(math.clamp(item.baseX + math.sin(t * item.speedX + item.phase) * item.ampX, -0.05, 0.95), math.clamp(item.baseY + math.cos(t * item.speedY + item.phase) * item.ampY, -0.05, 0.95)) end
+	for _, m in ipairs(musicBars) do
+		local hScale = math.clamp(0.18 + ((math.sin(t * m.freq + m.phase) + 1) * 0.5) * 0.78, 0.15, 1)
+		m.bar.Size = UDim2.new(m.wScale, 0, hScale, 0)
+		m.bar.Position = UDim2.new(m.xScale, 0, 1 - hScale, 0)
+	end
+end)
+
+local header = make("Frame", { Size = UDim2.new(1, 0, 0, 38), BackgroundColor3 = Color3.fromRGB(22, 11, 15), BorderSizePixel = 0, ZIndex = 2 }, mainFrame)
+make("TextLabel", { Size = UDim2.new(0.45, -12, 1, 0), Position = UDim2.fromOffset(12, 0), BackgroundTransparency = 1, Text = HUB_TITLE, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextSize = 14, TextColor3 = TEXT_LIGHT, ZIndex = 3 }, header)
+local statusBadge = makeCtrl("TextLabel", { Size = UDim2.fromOffset(122, 24), Position = UDim2.new(1, -162, 0.5, -12), BackgroundColor3 = BG_PANEL, Text = "• IDLE | 0", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = TEXT_MUTED, BorderSizePixel = 0, ZIndex = 3 }, header)
+round(statusBadge, 6)
+local closeBtn = makeCtrl("TextButton", { Size = UDim2.fromOffset(26, 24), Position = UDim2.new(1, -34, 0.5, -12), BackgroundColor3 = BG_PANEL, Text = "×", Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = TEXT_MUTED, BorderSizePixel = 0, ZIndex = 3 }, header)
+round(closeBtn, 6)
+
+local function refreshStatusBadge()
+	if not statusBadge or not statusBadge.Parent then return end
+	if state.lastErr == "NO CHAT" and not state.running then
+		statusBadge.Text = "• NO CHAT | " .. tostring(state.sentCount)
+		statusBadge.TextColor3 = Color3.fromRGB(255, 165, 65)
+	elseif state.running then
+		statusBadge.Text = "• RUNNING | " .. tostring(state.sentCount)
+		statusBadge.TextColor3 = Color3.fromRGB(255, 110, 125)
+	else
+		statusBadge.Text = "• IDLE | " .. tostring(state.sentCount)
+		statusBadge.TextColor3 = TEXT_MUTED
+	end
+end
+
+local bodyHolder = make("Frame", { Size = UDim2.new(1, -16, 1, -48), Position = UDim2.fromOffset(8, 44), BackgroundTransparency = 1, ZIndex = 2 }, mainFrame)
+local leftSidebar = makeCtrl("Frame", { Size = UDim2.new(0, 124, 1, 0), BackgroundColor3 = Color3.fromRGB(21, 11, 15), BorderSizePixel = 0, ZIndex = 2 }, bodyHolder)
+round(leftSidebar, 10)
+local pageContainer = make("Frame", { Size = UDim2.new(1, -134, 1, 0), Position = UDim2.fromOffset(134, 0), BackgroundTransparency = 1, ZIndex = 2 }, bodyHolder)
+
+local tabSpecs = { { key = "SINGLE", icon = "⚡", label = "SINGLE" }, { key = "MULTI", icon = "☰", label = "MULTI" }, { key = "AURA", icon = "◉", label = "AURA" }, { key = "SETTING", icon = "⚙", label = "SETTING" }, { key = "CREDIT", icon = "★", label = "CREDIT" } }
+if SELECTED_HUB_MODE == "SPAMMER_AND_CHAT" then table.insert(tabSpecs, 3, { key = "CHAT", icon = "💬", label = "CHAT" }) end
+
+local tabBtns, tabPages = {}, {}
+for i, spec in ipairs(tabSpecs) do
+	local btn = makeCtrl("TextButton", { Size = UDim2.new(1, -12, 0, 34), Position = UDim2.fromOffset(6, 8 + (i - 1) * 40), BackgroundColor3 = (i == 1) and TAB_BG_DARK_ACTIVE or TAB_BG_DARK, Text = "  " .. spec.icon .. "   " .. spec.label, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = (i == 1) and TEXT_LIGHT or TEXT_MUTED, BorderSizePixel = 0, ZIndex = 3 }, leftSidebar)
+	round(btn, 8)
+	tabBtns[spec.key] = btn
+	tabPages[spec.key] = make("ScrollingFrame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ScrollBarThickness = 4, CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, Visible = (i == 1), BorderSizePixel = 0, ZIndex = 2 }, pageContainer)
+end
+local function selectTab(name)
+	for key, page in pairs(tabPages) do
+		local active = (key == name)
+		page.Visible = active
+		if tabBtns[key] then
+			tabBtns[key].BackgroundColor3 = active and TAB_BG_DARK_ACTIVE or TAB_BG_DARK
+			tabBtns[key].TextColor3 = active and TEXT_LIGHT or TEXT_MUTED
+		end
+	end
+end
+for key, b in pairs(tabBtns) do onTap(b, function() selectTab(key) end) end
+local singlePage = tabPages["SINGLE"]
+local h8sSpecialActive = false
+
+local subTabBar = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 28), Position = UDim2.fromOffset(6, 4), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, singlePage)
+round(subTabBar, 8)
+local subSingleBtn = makeCtrl("TextButton", { Size = UDim2.new(0.5, -4, 1, -4), Position = UDim2.fromOffset(2, 2), BackgroundColor3 = RED_DARK, Text = "SINGLE", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, subTabBar)
+round(subSingleBtn, 6)
+local subH8sBtn = makeCtrl("TextButton", { Size = UDim2.new(0.5, -4, 1, -4), Position = UDim2.new(0.5, 2, 0, 2), BackgroundColor3 = BG_INPUT, Text = "H8S SPECIAL", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = TEXT_MUTED, BorderSizePixel = 0 }, subTabBar)
+round(subH8sBtn, 6)
+
+local topRow = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 42), Position = UDim2.fromOffset(6, 36), BackgroundTransparency = 1 }, singlePage)
+local function labeledBox(parent, xScale, xOff, wScale, wOff, titleText, defaultVal)
+	local wrap = makeCtrl("Frame", { Size = UDim2.new(wScale, wOff, 1, 0), Position = UDim2.new(xScale, xOff, 0, 0), BackgroundColor3 = BG_INPUT, BorderSizePixel = 0 }, parent)
+	round(wrap, 7)
+	make("TextLabel", { Size = UDim2.new(1, -10, 0, 13), Position = UDim2.fromOffset(6, 2), BackgroundTransparency = 1, Text = titleText, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = TEXT_MUTED, ZIndex = 6 }, wrap)
+	return make("TextBox", { Size = UDim2.new(1, -10, 0, 20), Position = UDim2.fromOffset(5, 16), BackgroundTransparency = 1, Text = defaultVal, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = TEXT_LIGHT, TextXAlignment = Enum.TextXAlignment.Left, ClearTextOnFocus = false, BorderSizePixel = 0, ZIndex = 6 }, wrap)
+end
+local targetBox = labeledBox(topRow, 0, 0, 0.44, -4, "TARGET", "target")
+local delayBox = labeledBox(topRow, 0.44, 2, 0.16, -4, "DELAY (0-10)", "1")
+delayBox.FocusLost:Connect(function() delayBox.Text = tostring(clampDelay(delayBox.Text)) end)
+
+local symBoxWrap = makeCtrl("Frame", { Size = UDim2.new(0.16, -4, 1, 0), Position = UDim2.new(0.60, 2, 0, 0), BackgroundColor3 = BG_INPUT, BorderSizePixel = 0 }, topRow)
+round(symBoxWrap, 7)
+make("TextLabel", { Size = UDim2.new(1, -8, 0, 13), Position = UDim2.fromOffset(5, 2), BackgroundTransparency = 1, Text = "SYMBOL", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = TEXT_MUTED, ZIndex = 6 }, symBoxWrap)
+local symValLbl = make("TextLabel", { Size = UDim2.new(1, -8, 0, 20), Position = UDim2.fromOffset(4, 16), BackgroundTransparency = 1, Text = SYMBOL_LIST[state.symbolIdx], TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = TEXT_LIGHT, ZIndex = 6 }, symBoxWrap)
+
+local emojiWrap = makeCtrl("Frame", { Size = UDim2.new(0.24, -2, 1, 0), Position = UDim2.new(0.76, 2, 0, 0), BackgroundColor3 = BG_INPUT, BorderSizePixel = 0 }, topRow)
+round(emojiWrap, 7)
+make("TextLabel", { Size = UDim2.new(1, -8, 0, 13), Position = UDim2.fromOffset(6, 2), BackgroundTransparency = 1, Text = "EMOJIS", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = TEXT_MUTED, ZIndex = 6 }, emojiWrap)
+local emojiBtn = make("TextButton", { Size = UDim2.new(1, -8, 0, 20), Position = UDim2.fromOffset(4, 16), BackgroundTransparency = 1, Text = "ON", Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = Color3.fromRGB(255, 95, 110), ZIndex = 6 }, emojiWrap)
+
+local featEmojiBtn
+local function syncEmojiUI()
+	emojiBtn.Text = state.emojisOn and "ON" or "OFF"
+	emojiBtn.TextColor3 = state.emojisOn and Color3.fromRGB(255, 95, 110) or TEXT_MUTED
+	if featEmojiBtn and featEmojiBtn.Parent then
+		featEmojiBtn.Text = state.emojisOn and "EMOJI: ON" or "EMOJI: OFF"
+		featEmojiBtn.TextColor3 = state.emojisOn and RED_GLOW or TEXT_MUTED
+	end
+end
+onTap(emojiBtn, function() state.emojisOn = not state.emojisOn syncEmojiUI() end)
+
+local symSection = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 52), Position = UDim2.fromOffset(6, 82), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, singlePage)
+round(symSection, 8)
+local symScroll = make("ScrollingFrame", { Size = UDim2.new(1, -12, 0, 28), Position = UDim2.fromOffset(6, 18), BackgroundTransparency = 1, ScrollBarThickness = 2, ScrollingDirection = Enum.ScrollingDirection.X, CanvasSize = UDim2.fromOffset(#SYMBOL_LIST * 52, 0), BorderSizePixel = 0, ZIndex = 6 }, symSection)
+local function updatePreview()
+	if previewLbl and targetBox then previewLbl.Text = buildSpamLine(targetBox.Text, state.loopStep > 0 and state.loopStep or 1) end
+end
+local symChipBtns = {}
+for i, sym in ipairs(SYMBOL_LIST) do
+	local chip = makeCtrl("TextButton", { Size = UDim2.fromOffset(sym == "RANDOM" and 76 or 44, 22), Position = UDim2.fromOffset((i - 1) * 52, 2), BackgroundColor3 = (i == state.symbolIdx) and RED_DARK or BG_INPUT, Text = sym, Font = Enum.Font.GothamBold, TextSize = (sym == "RANDOM") and 10 or 13, TextColor3 = (i == state.symbolIdx) and TEXT_LIGHT or TEXT_MUTED, BorderSizePixel = 0 }, symScroll)
+	round(chip, 6)
+	table.insert(symChipBtns, chip)
+	onTap(chip, function()
+		state.symbolIdx = i
+		symValLbl.Text = sym
+		for idx, b in ipairs(symChipBtns) do b.BackgroundColor3 = (idx == i) and RED_DARK or BG_INPUT end
+		updatePreview()
+	end)
+end
+
+local modeRow = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 42), Position = UDim2.fromOffset(6, 138), BackgroundTransparency = 1 }, singlePage)
+local roastCycleBtnRef
+local function makeCycleCard(parent, xScale, xOff, wScale, wOff, titleText, items, getIdx, setIdx, isRoast)
+	local card = makeCtrl("Frame", { Size = UDim2.new(wScale, wOff, 1, 0), Position = UDim2.new(xScale, xOff, 0, 0), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, parent)
+	round(card, 7)
+	make("TextLabel", { Size = UDim2.new(1, -10, 0, 12), Position = UDim2.fromOffset(6, 2), BackgroundTransparency = 1, Text = titleText, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = TEXT_MUTED, ZIndex = 6 }, card)
+	local btn = makeCtrl("TextButton", { Size = UDim2.new(1, -10, 0, 21), Position = UDim2.fromOffset(5, 17), BackgroundColor3 = BG_INPUT, Text = items[getIdx()], Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, card)
+	round(btn, 6)
+	if isRoast then roastCycleBtnRef = btn end
+	onTap(btn, function() local n = (getIdx() % #items) + 1 setIdx(n) btn.Text = items[n] updatePreview() end)
+end
+makeCycleCard(modeRow, 0, 0, 0.36, -4, "OPENING LINE", OPENING_MODES, function() return state.openingIdx end, function(v) state.openingIdx = v end, false)
+makeCycleCard(modeRow, 0.36, 2, 0.32, -4, "ROAST STYLE", ROAST_MODES, function() return state.roastIdx end, function(v) state.roastIdx = v end, true)
+makeCycleCard(modeRow, 0.68, 2, 0.32, -2, "LAYOUT", LAYOUT_MODES, function() return state.layoutIdx end, function(v) state.layoutIdx = v end, false)
+
+local h8sOptionBar = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 28), Position = UDim2.fromOffset(6, 184), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, singlePage)
+round(h8sOptionBar, 8)
+local h8sSpecialBtn = makeCtrl("TextButton", { Size = UDim2.new(0.40, 0, 0, 20), Position = UDim2.new(0.58, 0, 0.5, -10), BackgroundColor3 = BG_INPUT, Text = "H8S SPECIAL: OFF", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = TEXT_MUTED, BorderSizePixel = 0 }, h8sOptionBar)
+round(h8sSpecialBtn, 6)
+local function selectSingleSubTab(subName)
+	local isH8s = (subName == "H8S SPECIAL")
+	h8sSpecialActive = isH8s
+	subSingleBtn.BackgroundColor3 = (not isH8s) and RED_DARK or BG_INPUT
+	subH8sBtn.BackgroundColor3 = isH8s and RED_ACCENT or BG_INPUT
+	if isH8s then
+		for idx, m in ipairs(ROAST_MODES) do if m == "H8s Special" then state.roastIdx = idx break end end
+		h8sSpecialBtn.Text = "H8S SPECIAL: ON"
+		h8sSpecialBtn.BackgroundColor3 = RED_ACCENT
+		h8sSpecialBtn.TextColor3 = Color3.new(1, 1, 1)
+	else
+		if ROAST_MODES[state.roastIdx] == "H8s Special" then state.roastIdx = 1 end
+		h8sSpecialBtn.Text = "H8S SPECIAL: OFF"
+		h8sSpecialBtn.BackgroundColor3 = BG_INPUT
+		h8sSpecialBtn.TextColor3 = TEXT_MUTED
+	end
+	if roastCycleBtnRef then roastCycleBtnRef.Text = ROAST_MODES[state.roastIdx] end
+	updatePreview()
+end
+onTap(subSingleBtn, function() selectSingleSubTab("SINGLE") end)
+onTap(subH8sBtn, function() selectSingleSubTab("H8S SPECIAL") end)
+onTap(h8sSpecialBtn, function() selectSingleSubTab(h8sSpecialActive and "SINGLE" or "H8S SPECIAL") end)
+
+previewLbl = makeCtrl("TextLabel", { Size = UDim2.new(1, -12, 0, 44), Position = UDim2.fromOffset(6, 216), BackgroundColor3 = Color3.fromRGB(22, 12, 16), Text = "", TextWrapped = true, Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = TEXT_MUTED, BorderSizePixel = 0 }, singlePage)
+round(previewLbl, 8)
+tagAlertLbl = make("TextLabel", { Size = UDim2.new(1, -12, 0, 14), Position = UDim2.fromOffset(6, 262), BackgroundTransparency = 1, Text = "Tag Monitor: Clean", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = Color3.fromRGB(255, 130, 145), ZIndex = 5 }, singlePage)
+targetBox.FocusLost:Connect(updatePreview)
+updatePreview()
+
+local startStopBtn = makeCtrl("TextButton", { Size = UDim2.new(0.68, -8, 0, 34), Position = UDim2.new(0, 6, 0, 278), BackgroundColor3 = RED_ACCENT, Text = "START", Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0 }, singlePage)
+round(startStopBtn, 8)
+local sendOnceBtn = makeCtrl("TextButton", { Size = UDim2.new(0.32, -8, 0, 34), Position = UDim2.new(0.68, 2, 0, 278), BackgroundColor3 = BG_PANEL, Text = "SEND ONCE", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, singlePage)
+round(sendOnceBtn, 8)
+local function stopSpamLoop()
+	state.running = false
+	state.runId += 1
+	startStopBtn.Text = "START"
+	startStopBtn.BackgroundColor3 = RED_ACCENT
+	refreshStatusBadge()
+end
+onTap(sendOnceBtn, function()
+	local line = buildSpamLine(targetBox.Text)
+	previewLbl.Text = line
+	if sendPublicChat(line) then state.sentCount += 1 end
+	refreshStatusBadge()
+end)
+onTap(startStopBtn, function()
+	if state.running then stopSpamLoop() return end
+	local d = clampDelay(delayBox.Text)
+	delayBox.Text = tostring(d)
+	state.running = true
+	state.runId += 1
+	local myRun = state.runId
+	startStopBtn.Text = "STOP"
+	startStopBtn.BackgroundColor3 = Color3.fromRGB(165, 22, 38)
+	refreshStatusBadge()
+	task.spawn(function()
+		while state.running and state.runId == myRun do
+			local line = buildSpamLine(targetBox.Text)
+			previewLbl.Text = line
+			if sendPublicChat(line) then state.sentCount += 1 end
+			refreshStatusBadge()
+			waitByDelay(d)
+		end
+	end)
+end)
+
+local multiPage = tabPages["MULTI"]
+local multiBoxes = {}
+for i = 1, 4 do
+	local box = makeCtrl("TextBox", { Size = UDim2.new(0.5, -9, 0, 38), Position = UDim2.new(((i - 1) % 2) * 0.5, 6, 0, 48 + math.floor((i - 1) / 2) * 46), BackgroundColor3 = BG_INPUT, Text = "", PlaceholderText = "Target " .. i, Font = Enum.Font.GothamMedium, TextSize = 12, TextColor3 = TEXT_LIGHT, ClearTextOnFocus = false, BorderSizePixel = 0 }, multiPage)
+	round(box, 7)
+	table.insert(multiBoxes, box)
+end
+local startMultiBtn = makeCtrl("TextButton", { Size = UDim2.new(1, -12, 0, 38), Position = UDim2.new(0, 6, 0, 146), BackgroundColor3 = RED_ACCENT, Text = "START MULTI", Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0 }, multiPage)
+round(startMultiBtn, 8)
+local function getActiveMultiTargets()
+	local list = {}
+	for _, b in ipairs(multiBoxes) do if trim(b.Text) ~= "" then table.insert(list, trim(b.Text)) end end
+	return list
+end
+onTap(startMultiBtn, function()
+	if state.running then stopSpamLoop() startMultiBtn.Text = "START MULTI" return end
+	if #getActiveMultiTargets() == 0 then return end
+	local d = clampDelay(delayBox.Text)
+	state.running = true
+	state.runId += 1
+	local myRun = state.runId
+	startMultiBtn.Text = "STOP MULTI"
+	task.spawn(function()
+		local idx = 1
+		while state.running and state.runId == myRun do
+			local cur = getActiveMultiTargets()
+			if #cur == 0 then stopSpamLoop() break end
+			if idx > #cur then idx = 1 end
+			local line = buildSpamLine(cur[idx])
+			idx += 1
+			previewLbl.Text = line
+			if sendPublicChat(line) then state.sentCount += 1 end
+			refreshStatusBadge()
+			waitByDelay(d)
+		end
+		startMultiBtn.Text = "START MULTI"
+	end)
+end)
+local scriptUsers, dmThreads, hubChatMessages, announcedScriptUsers = {}, {}, {}, {}
+local seenSyncMsgIds = {}
+local selectedDmUser = nil
+local announcedOwnerEntry = false
+local OWNER_ENTRY_ALERT = "SERVER HAMZA PAPA YANI OWNER👑 KI ENTRY HO RAHI HAI😈🔥"
+local refreshChatFeed, rebuildDmPanel
+
+local function isOwnerAccountName(uname)
+	return string.lower(tostring(uname or "")) == string.lower(OWNER_USERNAME or "Hamzasaifi123321")
+end
+
+local function formatSenderWithTitle(uname)
+	local cleanU = tostring(uname or "Player")
+	if isOwnerAccountName(cleanU) then
+		return cleanU .. " [OWNER👑]"
+	end
+	return cleanU
+end
+
+local function pushHubSystemNote(txt, isOwnerAlert)
+	table.insert(hubChatMessages, { kind = isOwnerAlert and "OWNER_ALERT" or "SYSTEM", text = txt })
+	if refreshChatFeed then refreshChatFeed() end
+end
+
+local function appendHubMessageLocal(senderName, msgText, targetDm)
+	if targetDm and targetDm ~= "" then
+		dmThreads[targetDm] = dmThreads[targetDm] or {}
+		table.insert(dmThreads[targetDm], { sender = senderName, text = msgText })
+	else
+		table.insert(hubChatMessages, { kind = "USER", sender = senderName, text = msgText })
+	end
+	if refreshChatFeed then refreshChatFeed() end
+end
+
+local function broadcastHubMessage(msgText, targetDm)
+	local cleanMsg = trim(msgText)
+	if cleanMsg == "" then return end
+	local senderName = localPlayer and localPlayer.Name or "Player"
+	local msgId = tostring(localPlayer and localPlayer.UserId or 0) .. "_" .. tostring(math.floor(os.clock() * 100000)) .. "_" .. tostring(math.random(1000, 9999))
+	seenSyncMsgIds[msgId] = true
+
+	appendHubMessageLocal(senderName, cleanMsg, targetDm)
+
+	local payload = (targetDm and targetDm ~= "")
+		and ("DM|" .. targetDm .. "|" .. senderName .. "|" .. cleanMsg)
+		or ("ALL||" .. senderName .. "|" .. cleanMsg)
+
+	local pkt = Instance.new("StringValue")
+	pkt.Name = "Msg_" .. msgId
+	pkt.Value = payload
+	pkt.Parent = hubChatSyncFolder
+	task.delay(30, function()
+		if pkt and pkt.Parent then pcall(function() pkt:Destroy() end) end
+	end)
+end
+
+local function handleOwnerCommand(rawCmdText)
+	local trimmed = trim(rawCmdText)
+	local cmdLower = string.lower(trimmed)
+	local crownArg = string.match(trimmed, "^/[Cc][Rr][Oo][Ww][Nn]%s+(.+)$")
+	local uncrownArg = string.match(trimmed, "^/[Uu][Nn][Cc][Rr][Oo][Ww][Nn]%s+(.+)$")
+
+	if crownArg or uncrownArg then
+		if not isOwnerUser then
+			pushHubSystemNote("❌ Command sirf " .. OWNER_USERNAME .. " chala sakta hai.", false)
+			return true
+		end
+		local isGrant = (crownArg ~= nil)
+		local targetName = trim(crownArg or uncrownArg)
+		local targetPlr = findPlayerByNameLoose(targetName)
+		if not targetPlr then
+			pushHubSystemNote("❌ Player '" .. targetName .. "' server mein nahi mila.", false)
+			return true
+		end
+		local ok = setGrantedCrownForPlayer(targetPlr, isGrant)
+		if ok then
+			refreshAllPlayersVisuals()
+			local statusTxt = isGrant
+				and ("👑 Crown GRANTED to " .. targetPlr.Name)
+				or ("👑 Crown REMOVED from " .. targetPlr.Name)
+			pushHubSystemNote(statusTxt, false)
+			broadcastHubMessage(statusTxt, nil)
+		end
+		return true
+	end
+
+	if string.sub(cmdLower, 1, 7) == "/crown " or string.sub(cmdLower, 1, 9) == "/uncrown " then
+		if not isOwnerUser then
+			pushHubSystemNote("❌ Command sirf " .. OWNER_USERNAME .. " chala sakta hai.", false)
+		end
+		return true
+	end
+
+	return false
+end
+
+local function pushScriptUserJoinedAlert(uname, plrObj, isExisting)
+	if not uname or uname == "" then return end
+	local lowerKey = string.lower(uname)
+	if isOwnerAccountName(uname) then
+		if not announcedOwnerEntry then
+			announcedOwnerEntry = true
+			announcedScriptUsers[lowerKey] = true
+			pushHubSystemNote("🚨 " .. OWNER_ENTRY_ALERT .. " (" .. formatSenderWithTitle(uname) .. ")", true)
+		end
+		return
+	end
+	if announcedScriptUsers[lowerKey] then return end
+	announcedScriptUsers[lowerKey] = true
+	local dname = plrObj and tostring(plrObj.DisplayName or uname) or uname
+	local tagText = (dname ~= uname) and (dname .. " (@" .. uname .. ")") or ("@" .. uname)
+	pushHubSystemNote("⚡ [" .. (isExisting and "SCRIPT USER" or "SCRIPT JOINED") .. "]: " .. tagText, false)
+end
+
+if localPlayer and localPlayer.Name then
+	announcedScriptUsers[string.lower(localPlayer.Name)] = true
+	if isOwnerAccountName(localPlayer.Name) then
+		announcedOwnerEntry = true
+		pushHubSystemNote("🚨 " .. OWNER_ENTRY_ALERT .. " (" .. formatSenderWithTitle(localPlayer.Name) .. ")", true)
+	end
+end
+
+local function syncScriptUsersFromFolder(markAsNewJoin)
+	for _, tagVal in ipairs(presenceFolder:GetChildren()) do
+		if tagVal:IsA("StringValue") and tagVal.Value ~= "" then
+			local uname = tagVal.Value
+			if localPlayer and uname ~= localPlayer.Name then
+				local plrObj = Players:FindFirstChild(uname)
+				local isNew = (scriptUsers[uname] == nil)
+				scriptUsers[uname] = { name = uname, displayName = plrObj and plrObj.DisplayName or uname }
+				if not dmThreads[uname] then dmThreads[uname] = {} end
+				if isNew then pushScriptUserJoinedAlert(uname, plrObj, not markAsNewJoin) end
+			end
+		end
+	end
+	refreshAllPlayersVisuals()
+end
+
+if localPlayer then
+	local myTag = presenceFolder:FindFirstChild("User_" .. tostring(localPlayer.UserId)) or Instance.new("StringValue", presenceFolder)
+	myTag.Name = "User_" .. tostring(localPlayer.UserId)
+	myTag.Value = localPlayer.Name
+end
+syncScriptUsersFromFolder(false)
+
+presenceFolder.ChildAdded:Connect(function()
+	syncScriptUsersFromFolder(true)
+	if rebuildDmPanel then rebuildDmPanel() end
+end)
+presenceFolder.ChildRemoved:Connect(function(child)
+	if child:IsA("StringValue") and child.Value ~= "" then
+		announcedScriptUsers[string.lower(child.Value)] = nil
+		scriptUsers[child.Value] = nil
+		if selectedDmUser == child.Value then selectedDmUser = nil end
+		refreshAllPlayersVisuals()
+		if rebuildDmPanel then rebuildDmPanel() end
+		if refreshChatFeed then refreshChatFeed() end
+	end
+end)
+
+local function processSyncedChatPacket(pkt)
+	if not pkt or not pkt:IsA("StringValue") then return end
+	if seenSyncMsgIds[pkt.Name] then return end
+	seenSyncMsgIds[pkt.Name] = true
+
+	local parts = string.split(pkt.Value, "|")
+	if #parts < 4 then return end
+	local channelType = parts[1]
+	local targetName = parts[2]
+	local senderName = parts[3]
+	local msgBody = table.concat(parts, "|", 4)
+
+	if localPlayer and senderName == localPlayer.Name then return end
+
+	if channelType == "ALL" then
+		appendHubMessageLocal(senderName, msgBody, nil)
+	elseif channelType == "DM" and localPlayer then
+		if string.lower(targetName) == string.lower(localPlayer.Name) then
+			appendHubMessageLocal(senderName, msgBody, senderName)
+		end
+	end
+end
+
+for _, child in ipairs(hubChatSyncFolder:GetChildren()) do
+	processSyncedChatPacket(child)
+end
+hubChatSyncFolder.ChildAdded:Connect(processSyncedChatPacket)
+
+if tabPages["CHAT"] then
+	local chatPage = tabPages["CHAT"]
+
+	local dmBar = makeCtrl("ScrollingFrame", { Size = UDim2.new(1, -12, 0, 32), Position = UDim2.fromOffset(6, 4), BackgroundColor3 = BG_PANEL, ScrollBarThickness = 2, ScrollingDirection = Enum.ScrollingDirection.X, CanvasSize = UDim2.fromOffset(220, 0), BorderSizePixel = 0 }, chatPage)
+	round(dmBar, 7)
+
+	local chatFeedScroll = makeCtrl("ScrollingFrame", { Size = UDim2.new(1, -12, 1, -82), Position = UDim2.fromOffset(6, 40), BackgroundColor3 = BG_DARK, ScrollBarThickness = 3, CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, BorderSizePixel = 0 }, chatPage)
+	round(chatFeedScroll, 8)
+	make("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, chatFeedScroll)
+
+	local chatMsgBox = makeCtrl("TextBox", { Size = UDim2.new(1, -56, 0, 34), Position = UDim2.new(0, 6, 1, -40), BackgroundColor3 = BG_INPUT, Text = "", PlaceholderText = isOwnerUser and "Chat or /crown (player), /uncrown (player)..." or "Message...", Font = Enum.Font.GothamMedium, TextSize = 11, TextColor3 = TEXT_LIGHT, ClearTextOnFocus = false, BorderSizePixel = 0 }, chatPage)
+	round(chatMsgBox, 8)
+
+	local function ensureDmThread(uname)
+		if uname and uname ~= "" and not dmThreads[uname] then
+			dmThreads[uname] = {}
+		end
+	end
+
+	rebuildDmPanel = function()
+		for _, ch in ipairs(dmBar:GetChildren()) do if ch:IsA("TextButton") then ch:Destroy() end end
+		local allBtn = makeCtrl("TextButton", { Size = UDim2.fromOffset(86, 24), Position = UDim2.fromOffset(4, 4), BackgroundColor3 = (selectedDmUser == nil) and RED_DARK or BG_INPUT, Text = "SPAMMER CHAT", Font = Enum.Font.GothamBlack, TextSize = 9, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, dmBar)
+		round(allBtn, 6)
+		onTap(allBtn, function()
+			selectedDmUser = nil
+			chatMsgBox.PlaceholderText = isOwnerUser and "Chat or /crown (player), /uncrown (player)..." or "Spammer chat message..."
+			rebuildDmPanel()
+			refreshChatFeed()
+		end)
+
+		local dmTargets = {}
+		local seenTargets = {}
+		for uname in pairs(scriptUsers) do
+			if localPlayer and uname ~= localPlayer.Name and not seenTargets[uname] then
+				seenTargets[uname] = true
+				table.insert(dmTargets, uname)
+			end
+		end
+		for _, plr in ipairs(Players:GetPlayers()) do
+			if plr ~= localPlayer and plr.Name and not seenTargets[plr.Name] then
+				seenTargets[plr.Name] = true
+				table.insert(dmTargets, plr.Name)
+			end
+		end
+
+		local xOff = 94
+		for _, uname in ipairs(dmTargets) do
+			ensureDmThread(uname)
+			local isSel = (selectedDmUser == uname)
+			local uBtn = makeCtrl("TextButton", { Size = UDim2.fromOffset(92, 24), Position = UDim2.fromOffset(xOff, 4), BackgroundColor3 = isSel and RED_DARK or BG_INPUT, Text = "DM: " .. uname, Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, dmBar)
+			round(uBtn, 6)
+			onTap(uBtn, function()
+				selectedDmUser = uname
+				ensureDmThread(uname)
+				chatMsgBox.PlaceholderText = "DM to " .. formatSenderWithTitle(uname) .. "..."
+				rebuildDmPanel()
+				refreshChatFeed()
+			end)
+			xOff += 96
+		end
+
+		local quickDmBtn = makeCtrl("TextButton", { Size = UDim2.fromOffset(64, 24), Position = UDim2.fromOffset(xOff, 4), BackgroundColor3 = BG_INPUT, Text = "+ DM", Font = Enum.Font.GothamBlack, TextSize = 9, TextColor3 = RED_GLOW, BorderSizePixel = 0 }, dmBar)
+		round(quickDmBtn, 6)
+		onTap(quickDmBtn, function()
+			local typed = trim(chatMsgBox.Text)
+			if typed ~= "" then
+				selectedDmUser = typed
+				ensureDmThread(typed)
+				chatMsgBox.Text = ""
+				chatMsgBox.PlaceholderText = "DM to " .. formatSenderWithTitle(typed) .. "..."
+				rebuildDmPanel()
+				refreshChatFeed()
+			else
+				chatMsgBox.PlaceholderText = "Username likh kar + DM dabao..."
+			end
+		end)
+		xOff += 70
+
+		dmBar.CanvasSize = UDim2.fromOffset(math.max(260, xOff + 8), 0)
+	end
+
+	Players.PlayerAdded:Connect(function() if rebuildDmPanel then rebuildDmPanel() end end)
+	Players.PlayerRemoving:Connect(function(plr)
+		if plr and plr.Name and selectedDmUser == plr.Name then
+			selectedDmUser = nil
+		end
+		if rebuildDmPanel then rebuildDmPanel() end
+		if refreshChatFeed then refreshChatFeed() end
+	end)
+
+	local rainbowChatLabels = {}
+	task.spawn(function()
+		while screenGui and screenGui.Parent do
+			local rainCol = Color3.fromHSV((os.clock() * 0.45) % 1, 0.9, 1)
+			for i = #rainbowChatLabels, 1, -1 do
+				local lbl = rainbowChatLabels[i]
+				if lbl and lbl.Parent then
+					lbl.TextColor3 = rainCol
+				else
+					table.remove(rainbowChatLabels, i)
+				end
+			end
+			task.wait(0.03)
+		end
+	end)
+
+	refreshChatFeed = function()
+		rainbowChatLabels = {}
+		for _, ch in ipairs(chatFeedScroll:GetChildren()) do if ch:IsA("Frame") then ch:Destroy() end end
+		local listToShow = selectedDmUser and (dmThreads[selectedDmUser] or {}) or hubChatMessages
+		for idx, item in ipairs(listToShow) do
+			local isOwnerAlert = (item.kind == "OWNER_ALERT")
+			local isOwnerMsg = item.sender and isOwnerAccountName(item.sender)
+			local card = makeCtrl("Frame", { Size = UDim2.new(0.96, 0, 0, isOwnerAlert and 36 or 28), BackgroundColor3 = isOwnerAlert and Color3.fromRGB(24, 12, 20) or BG_PANEL, BorderSizePixel = 0, LayoutOrder = idx }, chatFeedScroll)
+			round(card, 7)
+			if isOwnerAlert or isOwnerMsg then
+				local st = card:FindFirstChildOfClass("UIStroke")
+				if st then
+					task.spawn(function()
+						while st and st.Parent and screenGui and screenGui.Parent do
+							st.Color = Color3.fromHSV((os.clock() * 0.45) % 1, 0.9, 1)
+							st.Thickness = 1.6
+							task.wait(0.03)
+						end
+					end)
+				end
+			end
+			local displayLine = item.sender and (formatSenderWithTitle(item.sender) .. ": " .. item.text) or item.text
+			local msgLbl = make("TextLabel", { Size = UDim2.new(1, -10, 1, 0), Position = UDim2.fromOffset(5, 0), BackgroundTransparency = 1, Text = displayLine, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = TEXT_LIGHT, ZIndex = 6 }, card)
+			if isOwnerAlert or isOwnerMsg then
+				table.insert(rainbowChatLabels, msgLbl)
+			end
+		end
+	end
+
+	rebuildDmPanel()
+	refreshChatFeed()
+
+	local sendArrowBtn = makeCtrl("TextButton", { Size = UDim2.fromOffset(40, 34), Position = UDim2.new(1, -46, 1, -40), BackgroundColor3 = RED_ACCENT, Text = "➤", Font = Enum.Font.GothamBlack, TextSize = 14, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0 }, chatPage)
+	round(sendArrowBtn, 8)
+	onTap(sendArrowBtn, function()
+		local raw = trim(chatMsgBox.Text)
+		if raw == "" then return end
+		chatMsgBox.Text = ""
+		if handleOwnerCommand(raw) then return end
+		broadcastHubMessage(raw, selectedDmUser)
+	end)
+end
+local auraPage = tabPages["AURA"]
+local auraTopCard = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 44), Position = UDim2.fromOffset(6, 6), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, auraPage)
+round(auraTopCard, 8)
+make("TextLabel", { Size = UDim2.new(0.62, -10, 1, 0), Position = UDim2.fromOffset(10, 0), BackgroundTransparency = 1, Text = "3D PULSAR AURA", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = TEXT_LIGHT, ZIndex = 6 }, auraTopCard)
+local auraToggleBtn = makeCtrl("TextButton", { Size = UDim2.new(0.32, 0, 0, 28), Position = UDim2.new(0.65, 0, 0.5, -14), BackgroundColor3 = RED_ACCENT, Text = "ON", Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0 }, auraTopCard)
+round(auraToggleBtn, 7)
+
+local function syncAuraToggleButton()
+	auraToggleBtn.Text = auraState.enabled and "ON" or "OFF"
+	auraToggleBtn.BackgroundColor3 = auraState.enabled and RED_ACCENT or BG_INPUT
+	auraToggleBtn.TextColor3 = auraState.enabled and Color3.new(1, 1, 1) or TEXT_MUTED
+end
+onTap(auraToggleBtn, function() setAuraEnabled(not auraState.enabled) syncAuraToggleButton() end)
+
+local function makeAuraStepperCard(parent, yPos, titleText, subText, minVal, maxVal, getVal, setVal)
+	local card = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 52), Position = UDim2.fromOffset(6, yPos), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, parent)
+	round(card, 8)
+	make("TextLabel", { Size = UDim2.new(0.56, -10, 0, 17), Position = UDim2.fromOffset(10, 5), BackgroundTransparency = 1, Text = titleText, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = TEXT_LIGHT, ZIndex = 6 }, card)
+	make("TextLabel", { Size = UDim2.new(0.56, -10, 0, 15), Position = UDim2.fromOffset(10, 26), BackgroundTransparency = 1, Text = subText, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamMedium, TextSize = 9, TextColor3 = TEXT_MUTED, ZIndex = 6 }, card)
+	local minusBtn = makeCtrl("TextButton", { Size = UDim2.fromOffset(32, 32), Position = UDim2.new(1, -118, 0.5, -16), BackgroundColor3 = BG_INPUT, Text = "-", Font = Enum.Font.GothamBlack, TextSize = 16, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, card)
+	round(minusBtn, 7)
+	local valBox = makeCtrl("TextBox", { Size = UDim2.fromOffset(42, 32), Position = UDim2.new(1, -80, 0.5, -16), BackgroundColor3 = BG_INPUT, Text = tostring(getVal()), Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = RED_GLOW, ClearTextOnFocus = false, BorderSizePixel = 0 }, card)
+	round(valBox, 7)
+	local plusBtn = makeCtrl("TextButton", { Size = UDim2.fromOffset(32, 32), Position = UDim2.new(1, -36, 0.5, -16), BackgroundColor3 = BG_INPUT, Text = "+", Font = Enum.Font.GothamBlack, TextSize = 16, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, card)
+	round(plusBtn, 7)
+	local function applyValue(newV)
+		local c = clampRange(newV, minVal, maxVal, getVal())
+		setVal(c)
+		valBox.Text = tostring(c)
+	end
+	onTap(minusBtn, function() applyValue(getVal() - 1) end)
+	onTap(plusBtn, function() applyValue(getVal() + 1) end)
+	valBox.FocusLost:Connect(function() applyValue(valBox.Text) end)
+end
+
+makeAuraStepperCard(auraPage, 56, "SPEED", "Range: 2 - 15", 2, 15, function() return auraState.orbitalSpeed end, function(v) auraState.orbitalSpeed = v end)
+makeAuraStepperCard(auraPage, 114, "HEARTBEAT", "Range: 2 - 15", 2, 15, function() return auraState.heartbeat end, function(v) auraState.heartbeat = v end)
+makeAuraStepperCard(auraPage, 172, "AURA SIZE", "Range: 2 - 15", 2, 15, function() return auraState.auraSize end, function(v) auraState.auraSize = v end)
+makeAuraStepperCard(auraPage, 230, "CLOSE / FAR", "Range: 2 (Close) - 20 (Far)", 2, 20, function() return auraState.distance end, function(v) auraState.distance = v end)
+
+if isOwnerUser then
+	local auraPosCard = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 48), Position = UDim2.fromOffset(6, 288), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, auraPage)
+	round(auraPosCard, 8)
+	make("TextLabel", { Size = UDim2.new(0.48, -10, 1, 0), Position = UDim2.fromOffset(10, 0), BackgroundTransparency = 1, Text = "CHANGE POSITION (OWNER)", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = TEXT_LIGHT, ZIndex = 6 }, auraPosCard)
+	local changePosBtn = makeCtrl("TextButton", { Size = UDim2.new(0.46, 0, 0, 30), Position = UDim2.new(0.51, 0, 0.5, -15), BackgroundColor3 = RED_DARK, Text = "BACKWARD", Font = Enum.Font.GothamBlack, TextSize = 11, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, auraPosCard)
+	round(changePosBtn, 7)
+	onTap(changePosBtn, function()
+		auraState.positionMode = (auraState.positionMode == "BACKWARD") and "HEAD" or "BACKWARD"
+		changePosBtn.Text = (auraState.positionMode == "HEAD") and "HEAD (UPAR)" or "BACKWARD"
+	end)
+
+	local crownTopCard = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 44), Position = UDim2.fromOffset(6, 344), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, auraPage)
+	round(crownTopCard, 8)
+	make("TextLabel", { Size = UDim2.new(0.62, -10, 1, 0), Position = UDim2.fromOffset(10, 0), BackgroundTransparency = 1, Text = "👑 ROYAL CROWN (OWNER)", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextSize = 11, TextColor3 = Color3.fromRGB(255, 220, 110), ZIndex = 6 }, crownTopCard)
+	local crownToggleBtn = makeCtrl("TextButton", { Size = UDim2.new(0.32, 0, 0, 28), Position = UDim2.new(0.65, 0, 0.5, -14), BackgroundColor3 = RED_ACCENT, Text = "ON", Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0 }, crownTopCard)
+	round(crownToggleBtn, 7)
+	onTap(crownToggleBtn, function()
+		local nextCrown = not auraState.crownEnabled
+		setCrownEnabled(nextCrown)
+		if nextCrown and not auraState.enabled then setAuraEnabled(true) syncAuraToggleButton() end
+		crownToggleBtn.Text = auraState.crownEnabled and "ON" or "OFF"
+		crownToggleBtn.BackgroundColor3 = auraState.crownEnabled and RED_ACCENT or BG_INPUT
+	end)
+
+	makeAuraStepperCard(auraPage, 394, "CROWN SPEED", "Range: 2 - 15", 2, 15, function() return auraState.crownSpeed end, function(v) auraState.crownSpeed = v end)
+	makeAuraStepperCard(auraPage, 452, "CROWN SIZE", "Range: 2 - 15", 2, 15, function() return auraState.crownSize end, function(v) auraState.crownSize = v end)
+	makeAuraStepperCard(auraPage, 510, "CROWN HEIGHT", "Range: 2 - 15", 2, 15, function() return auraState.crownHeight end, function(v) auraState.crownHeight = v end)
+end
+
+local settingPage = tabPages["SETTING"]
+local autoBannerEnabled = true
+local uiScaleInst = mainFrame:FindFirstChildOfClass("UIScale") or Instance.new("UIScale")
+uiScaleInst.Scale = 1
+uiScaleInst.Parent = mainFrame
+
+local profileSection = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 86), Position = UDim2.fromOffset(6, 6), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, settingPage)
+round(profileSection, 9)
+
+local settingAvatarWrap = makeCtrl("Frame", { Size = UDim2.fromOffset(62, 62), Position = UDim2.new(0, 12, 0.5, -31), BackgroundColor3 = BG_INPUT, BorderSizePixel = 0 }, profileSection)
+round(settingAvatarWrap, 999)
+local settingAvatarImg = make("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(localPlayer.UserId) .. "&w=150&h=150", ScaleType = Enum.ScaleType.Crop, ZIndex = 6 }, settingAvatarWrap)
+round(settingAvatarImg, 999)
+task.spawn(function()
+	local ok, thumb = pcall(function()
+		return Players:GetUserThumbnailAsync(localPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+	end)
+	if ok and thumb and settingAvatarImg and settingAvatarImg.Parent then
+		settingAvatarImg.Image = thumb
+	end
+end)
+
+make("TextLabel", { Size = UDim2.new(1, -92, 0, 20), Position = UDim2.fromOffset(84, 14), BackgroundTransparency = 1, Text = localPlayer.DisplayName .. " (@" .. localPlayer.Name .. ")", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = TEXT_LIGHT, ZIndex = 6 }, profileSection)
+local rainbowOwnerLbl = make("TextLabel", { Size = UDim2.new(1, -92, 0, 20), Position = UDim2.fromOffset(84, 42), BackgroundTransparency = 1, Text = isOwnerUser and "OWNER👑" or "VIP USER", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = Color3.fromRGB(255, 80, 80), ZIndex = 6 }, profileSection)
+task.spawn(function()
+	while screenGui and screenGui.Parent do
+		if rainbowOwnerLbl and rainbowOwnerLbl.Parent then rainbowOwnerLbl.TextColor3 = Color3.fromHSV((os.clock() * 0.35) % 1, 0.85, 1) end
+		task.wait(0.03)
+	end
+end)
+
+local uiSizeSection = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 68), Position = UDim2.fromOffset(6, 98), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, settingPage)
+round(uiSizeSection, 9)
+make("TextLabel", { Size = UDim2.new(1, -16, 0, 16), Position = UDim2.fromOffset(10, 6), BackgroundTransparency = 1, Text = "UI SIZE (80 / 90 / 100 / 110)", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = TEXT_MUTED, ZIndex = 6 }, uiSizeSection)
+local sizeBtnMap = {}
+for idx, szVal in ipairs({ 80, 90, 100, 110 }) do
+	local b = makeCtrl("TextButton", { Size = UDim2.new(0.25, -9, 0, 30), Position = UDim2.new((idx - 1) * 0.25, 6, 0, 28), BackgroundColor3 = (szVal == 100) and RED_DARK or BG_INPUT, Text = tostring(szVal), Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = (szVal == 100) and TEXT_LIGHT or TEXT_MUTED, BorderSizePixel = 0 }, uiSizeSection)
+	round(b, 7)
+	sizeBtnMap[szVal] = b
+	onTap(b, function()
+		uiScaleInst.Scale = szVal / 100
+		for pKey, btn in pairs(sizeBtnMap) do btn.BackgroundColor3 = (pKey == szVal) and RED_DARK or BG_INPUT end
+	end)
+end
+
+local featuresSection = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 114), Position = UDim2.fromOffset(6, 172), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, settingPage)
+round(featuresSection, 9)
+featEmojiBtn = makeCtrl("TextButton", { Size = UDim2.new(0.33, -9, 0, 30), Position = UDim2.new(0, 8, 0, 14), BackgroundColor3 = BG_INPUT, Text = "EMOJI: ON", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = RED_GLOW, BorderSizePixel = 0 }, featuresSection)
+round(featEmojiBtn, 7)
+onTap(featEmojiBtn, function() state.emojisOn = not state.emojisOn syncEmojiUI() updatePreview() end)
+
+local featBannerBtn = makeCtrl("TextButton", { Size = UDim2.new(0.33, -9, 0, 30), Position = UDim2.new(0.33, 5, 0, 14), BackgroundColor3 = BG_INPUT, Text = "BANNER: ON", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = RED_GLOW, BorderSizePixel = 0 }, featuresSection)
+round(featBannerBtn, 7)
+onTap(featBannerBtn, function()
+	autoBannerEnabled = not autoBannerEnabled
+	featBannerBtn.Text = autoBannerEnabled and "BANNER: ON" or "BANNER: OFF"
+end)
+
+local featStopBtn = makeCtrl("TextButton", { Size = UDim2.new(0.34, -9, 0, 30), Position = UDim2.new(0.66, 2, 0, 14), BackgroundColor3 = RED_DARK, Text = "STOP LOOPS", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, featuresSection)
+round(featStopBtn, 7)
+onTap(featStopBtn, function() stopSpamLoop() startMultiBtn.Text = "START MULTI" end)
+
+local function applyAntiLag(enabled)
+	antiLagEnabled = enabled
+	if circleBg then circleBg.Visible = not enabled end
+	if barHolder then barHolder.Visible = not enabled end
+	if enabled then
+		destroyAllAuraRigs()
+		pcall(function() game:GetService("Lighting").GlobalShadows = false end)
+	else
+		refreshAllPlayersVisuals()
+	end
+end
+
+local antiLagSection = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 48), Position = UDim2.fromOffset(6, 294), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, settingPage)
+round(antiLagSection, 9)
+make("TextLabel", { Size = UDim2.new(0.56, -10, 1, 0), Position = UDim2.fromOffset(10, 0), BackgroundTransparency = 1, Text = "ANTI LAG MODE (FPS BOOST)", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = TEXT_LIGHT, ZIndex = 6 }, antiLagSection)
+local antiLagBtn = makeCtrl("TextButton", { Size = UDim2.new(0.40, 0, 0, 30), Position = UDim2.new(0.58, 0, 0.5, -15), BackgroundColor3 = BG_INPUT, Text = "ANTI LAG: OFF", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = TEXT_MUTED, BorderSizePixel = 0 }, antiLagSection)
+round(antiLagBtn, 7)
+onTap(antiLagBtn, function()
+	applyAntiLag(not antiLagEnabled)
+	antiLagBtn.Text = antiLagEnabled and "ANTI LAG: ON" or "ANTI LAG: OFF"
+	antiLagBtn.BackgroundColor3 = antiLagEnabled and RED_ACCENT or BG_INPUT
+end)
+
+local creditPage = tabPages["CREDIT"]
+local profileCard = makeCtrl("Frame", { Size = UDim2.new(0.54, -8, 0, 212), Position = UDim2.fromOffset(6, 6), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, creditPage)
+round(profileCard, 10)
+local avatarFrame = makeCtrl("Frame", { Size = UDim2.fromOffset(78, 78), Position = UDim2.new(0.5, -39, 0, 14), BackgroundColor3 = BG_INPUT, BorderSizePixel = 0 }, profileCard)
+round(avatarFrame, 99)
+local avatarStroke = avatarFrame:FindFirstChildOfClass("UIStroke")
+if not avatarStroke then
+	avatarStroke = make("UIStroke", { Thickness = 2.6, Transparency = 0.05 }, avatarFrame)
+end
+local avatarBorderGrad = make("UIGradient", {
+	Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 45, 75)),
+		ColorSequenceKeypoint.new(0.25, Color3.fromRGB(255, 195, 55)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(55, 235, 145)),
+		ColorSequenceKeypoint.new(0.75, Color3.fromRGB(65, 165, 255)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(165, 12, 28)),
+	}),
+}, avatarStroke)
+task.spawn(function()
+	while screenGui and screenGui.Parent do
+		if avatarStroke and avatarStroke.Parent then
+			local phase = (os.clock() * 0.25) % 1
+			local rainCol = Color3.fromHSV((os.clock() * 0.45) % 1, 0.9, 1)
+			local bloodPulse = 0.5 + 0.5 * math.sin(os.clock() * 3.2)
+			local bloodCol = Color3.fromRGB(130 + math.floor(bloodPulse * 110), 8 + math.floor(bloodPulse * 14), 18 + math.floor(bloodPulse * 20))
+			avatarStroke.Color = rainCol:Lerp(bloodCol, 0.35 + 0.25 * math.sin(os.clock() * 1.5))
+			if avatarBorderGrad and avatarBorderGrad.Parent then
+				avatarBorderGrad.Rotation = (phase * 360) % 360
+			end
+		end
+		task.wait(0.03)
+	end
+end)
+local avatarImg = make("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = "rbxassetid://0", ScaleType = Enum.ScaleType.Crop, ZIndex = 6 }, avatarFrame)
+round(avatarImg, 99)
+
+local creatorUserId
+task.spawn(function()
+	local okId, uid = pcall(function() return Players:GetUserIdFromNameAsync(CREATOR_ROBLOX) end)
+	if okId and uid then
+		creatorUserId = uid
+		local okThumb, url = pcall(function() return Players:GetUserThumbnailAsync(uid, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150) end)
+		if okThumb and url and avatarImg and avatarImg.Parent then avatarImg.Image = url end
+	end
+end)
+
+make("TextLabel", { Size = UDim2.new(1, -16, 0, 20), Position = UDim2.fromOffset(8, 98), BackgroundTransparency = 1, Text = "@" .. CREATOR_ROBLOX, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = TEXT_LIGHT, ZIndex = 6 }, profileCard)
+local copyIdBtn = makeCtrl("TextButton", { Size = UDim2.fromOffset(92, 26), Position = UDim2.new(0.5, -46, 0, 148), BackgroundColor3 = BG_INPUT, Text = "Copy ID", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0 }, profileCard)
+round(copyIdBtn, 6)
+onTap(copyIdBtn, function()
+	if typeof(setclipboard) == "function" then
+		pcall(setclipboard, tostring(creatorUserId or CREATOR_ROBLOX))
+		copyIdBtn.Text = "Copied!"
+		task.wait(1)
+		if copyIdBtn and copyIdBtn.Parent then copyIdBtn.Text = "Copy ID" end
+	end
+end)
+make("TextLabel", { Size = UDim2.new(1, -12, 0, 16), Position = UDim2.new(0, 6, 1, -20), BackgroundTransparency = 1, Text = "made by hamza", Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = TEXT_MUTED, ZIndex = 6 }, profileCard)
+
+local contactCard = makeCtrl("Frame", { Size = UDim2.new(0.46, -8, 0, 212), Position = UDim2.new(0.54, 2, 0, 6), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, creditPage)
+round(contactCard, 10)
+local function makeContactRow(parent, yPos, topLbl, valText)
+	local row = makeCtrl("TextButton", { Size = UDim2.new(1, -16, 0, 44), Position = UDim2.fromOffset(8, yPos), BackgroundColor3 = BG_INPUT, Text = "", BorderSizePixel = 0 }, parent)
+	round(row, 7)
+	make("TextLabel", { Size = UDim2.new(1, -10, 0, 14), Position = UDim2.fromOffset(6, 4), BackgroundTransparency = 1, Text = topLbl, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = TEXT_MUTED, ZIndex = 6 }, row)
+	local vLbl = make("TextLabel", { Size = UDim2.new(1, -10, 0, 20), Position = UDim2.fromOffset(6, 19), BackgroundTransparency = 1, Text = valText, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = TEXT_LIGHT, ZIndex = 6 }, row)
+	onTap(row, function()
+		if typeof(setclipboard) == "function" then
+			pcall(setclipboard, valText)
+			vLbl.Text = "Copied!"
+			task.wait(0.9)
+			if vLbl and vLbl.Parent then vLbl.Text = valText end
+		end
+	end)
+end
+makeContactRow(contactCard, 24, "ROBLOX", CREATOR_ROBLOX)
+makeContactRow(contactCard, 78, "INSTAGRAM", CREATOR_INSTA)
+
+local uiVisible = true
+local function setUiVisible(vis)
+	uiVisible = vis
+	mainFrame.Visible = vis
+	openUiBtn.Text = vis and "CLOSE UI" or "OPEN UI"
+end
+onTap(openUiBtn, function() setUiVisible(not uiVisible) end)
+onTap(closeBtn, function() setUiVisible(false) end)
+
+screenGui.AncestryChanged:Connect(function(_, parent)
+	if not parent then
+		stopSpamLoop()
+		destroyAllAuraRigs()
+		destroyAllCrownRigs()
+		if auraFolder and auraFolder.Parent then pcall(function() auraFolder:Destroy() end) end
+		if crownFolder and crownFolder.Parent then pcall(function() crownFolder:Destroy() end) end
+		if toggleGui and toggleGui.Parent then pcall(function() toggleGui:Destroy() end) end
+	end
+end)
+
+task.spawn(function()
+	task.wait(1.2)
+	if screenGui and screenGui.Parent and autoBannerEnabled then
+		sendRawBannerOnce(EXEC_BANNER_MSG)
+	end
+end)
